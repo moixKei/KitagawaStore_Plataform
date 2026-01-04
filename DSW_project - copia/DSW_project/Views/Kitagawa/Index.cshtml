@@ -1,0 +1,488 @@
+﻿@{
+    ViewData["Title"] = "Panel de Administración - Kitagawa Store";
+    // Datos de ejemplo para estadísticas (en un caso real vendrían de la base de datos)
+    var totalUsuarios = 1250;
+    var totalProductos = 567;
+    var pedidosHoy = 42;
+    var ingresosMes = 12500.50m;
+}
+
+<style>
+    .admin-dashboard {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 2rem 0;
+    }
+
+    .dashboard-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    .dashboard-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        color: white;
+    }
+
+    .dashboard-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(45deg, #fff, #e0e7ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .dashboard-subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .stat-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+    .stat-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 2rem;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, #3a0ca3 0%, #4361ee 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .stat-title {
+        color: #6c757d;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-description {
+        color: #999;
+        font-size: 0.9rem;
+    }
+
+    .modules-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .module-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 2.5rem;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3a0ca3, #4361ee, #4cc9f0);
+        }
+
+    .module-icon {
+        width: 90px;
+        height: 90px;
+        border-radius: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2.5rem;
+        position: relative;
+    }
+
+        .module-icon::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #3a0ca3, #4361ee);
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+    .module-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #2d3748;
+    }
+
+    .module-description {
+        color: #718096;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+
+    .module-actions {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .btn-module {
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .btn-module-primary {
+        background: linear-gradient(135deg, #3a0ca3 0%, #4361ee 100%);
+        color: white;
+        box-shadow: 0 5px 15px rgba(58, 12, 163, 0.3);
+    }
+
+        .btn-module-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(58, 12, 163, 0.4);
+            color: white;
+        }
+
+    .btn-module-secondary {
+        background: transparent;
+        color: #4361ee;
+        border: 2px solid #4361ee;
+    }
+
+        .btn-module-secondary:hover {
+            background: #4361ee;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .recent-activity {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        margin-bottom: 2rem;
+    }
+
+    .activity-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: #2d3748;
+        text-align: center;
+    }
+
+    .activity-list {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .activity-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        background: #f7fafc;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+        .activity-item:hover {
+            background: #edf2f7;
+            transform: translateX(5px);
+        }
+
+    .activity-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+
+    .activity-content {
+        flex-grow: 1;
+    }
+
+    .activity-text {
+        font-weight: 500;
+        color: #2d3748;
+        margin-bottom: 0.25rem;
+    }
+
+    .activity-time {
+        font-size: 0.85rem;
+        color: #718096;
+    }
+
+    .footer {
+        text-align: center;
+        color: white;
+        padding: 2rem 0;
+    }
+
+    .footer-text {
+        opacity: 0.8;
+    }
+
+    @@media (max-width: 768px) {
+        .dashboard-title {
+            font-size: 2rem;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .modules-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .module-card {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .dashboard-container {
+            padding: 0 1rem;
+        }
+
+        .module-card {
+            padding: 1.5rem;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+        }
+
+        .recent-activity {
+            padding: 1.5rem;
+        }
+    }
+</style>
+
+<div class="admin-dashboard">
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Panel de Administración</h1>
+            <p class="dashboard-subtitle">Gestiona todos los aspectos de Kitagawa Store desde un solo lugar</p>
+        </div>
+        <!-- Módulos de Gestión -->
+        <div class="modules-grid">
+            <!-- Gestión de Usuarios -->
+            <div class="module-card">
+                <div class="module-icon" style="color: #3a0ca3;">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+                <h3 class="module-title">Gestión de Usuarios</h3>
+                <p class="module-description">
+                    Administra todos los usuarios del sistema, roles, permisos y actividad de cuentas.
+                </p>
+                <div class="module-actions">
+                    <a class="btn-module btn-module-primary" asp-area="" asp-controller="Usuario" asp-action="ListaUsuarios">
+                        <i class="bi bi-list-ul"></i> Ver Todos los Usuarios
+                    </a>
+                </div>
+            </div>
+
+            <!-- Gestión de Productos -->
+            <div class="module-card">
+                <div class="module-icon" style="color: #4361ee;">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+                <h3 class="module-title">Gestión de Productos</h3>
+                <p class="module-description">
+                    Gestiona el catálogo completo de productos, inventario, precios y categorías.
+                </p>
+                <div class="module-actions">
+                    <a class="btn-module btn-module-primary" asp-area="" asp-controller="Kitagawa" asp-action="ListaProductos">
+                        <i class="bi bi-grid"></i> Ver Catálogo Completo
+                    </a>
+                </div>
+            </div>
+
+            <!-- Gestión de Pedidos -->
+            <div class="module-card">
+                <div class="module-icon" style="color: #4cc9f0;">
+                    <i class="bi bi-cart-check"></i>
+                </div>
+                <h3 class="module-title">Gestión de Pedidos</h3>
+                <p class="module-description">
+                    Supervisa y gestiona todos los pedidos, envíos y estado de las órdenes de compra.
+                </p>
+                <div class="module-actions">
+                    <a class="btn-module btn-module-primary" href="#">
+                        <i class="bi bi-list-check"></i> Ver Todos los Pedidos
+                    </a>
+                    <a class="btn-module btn-module-secondary" href="#">
+                        <i class="bi bi-truck"></i> Gestionar Envíos
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Actividad Reciente -->
+        <div class="recent-activity">
+            <h3 class="activity-title">Actividad Reciente</h3>
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: rgba(76, 201, 240, 0.1); color: #4cc9f0;">
+                        <i class="bi bi-cart-plus"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-text">Nuevo pedido #00125 realizado</div>
+                        <div class="activity-time">Hace 5 minutos</div>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: rgba(67, 97, 238, 0.1); color: #4361ee;">
+                        <i class="bi bi-box"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-text">Producto "One Piece Vol. 101" actualizado</div>
+                        <div class="activity-time">Hace 30 minutos</div>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: rgba(58, 12, 163, 0.1); color: #3a0ca3;">
+                        <i class="bi bi-person-plus"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-text">Nuevo usuario registrado: María González</div>
+                        <div class="activity-time">Hace 2 horas</div>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: rgba(247, 37, 133, 0.1); color: #f72585;">
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-text">Pago procesado exitosamente - S/. 189.00</div>
+                        <div class="activity-time">Hace 3 horas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p class="footer-text">© 2024 Kitagawa Store - Panel de Administración</p>
+            <p class="footer-text">Sistema seguro • Último acceso: @DateTime.Now.ToString("dd/MM/yyyy HH:mm")</p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animación de elementos al hacer scroll
+            const animatedElements = document.querySelectorAll('.animate-fade-in, .animate-slide-in-up');
+
+            function checkScroll() {
+                animatedElements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+
+                    if (elementPosition < screenPosition) {
+                        element.style.opacity = '1';
+                        if (element.classList.contains('animate-slide-in-up')) {
+                            element.style.transform = 'translateY(0)';
+                        }
+                    }
+                });
+            }
+
+            // Configurar opacidad inicial
+            animatedElements.forEach(element => {
+                element.style.opacity = '0';
+                if (element.classList.contains('animate-slide-in-up')) {
+                    element.style.transform = 'translateY(30px)';
+                }
+                element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            });
+
+            // Verificar al cargar y al hacer scroll
+            window.addEventListener('scroll', checkScroll);
+            checkScroll();
+
+            // Validación del formulario de newsletter
+            const newsletterForm = document.querySelector('.newsletter-section form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const emailInput = this.querySelector('input[type="email"]');
+                    if (emailInput.value && emailInput.checkValidity()) {
+                        alert('¡Gracias por suscribirte! Te hemos enviado un email de confirmación.');
+                        emailInput.value = '';
+                    }
+                });
+            }
+        });
+    </script>
+}

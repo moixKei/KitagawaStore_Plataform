@@ -1,0 +1,426 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\repository\\dao\\carritodao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\repository\\dao\\carritodao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\controllers\\carritocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\controllers\\carritocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\repository\\dao\\usuariodao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\repository\\dao\\usuariodao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\controllers\\pedidoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\controllers\\pedidoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\repository\\dao\\productodao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\repository\\dao\\productodao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\repository\\dao\\pedidodao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\repository\\dao\\pedidodao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\repository\\dao\\categoriadao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\repository\\dao\\categoriadao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\models\\detallepedido.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\models\\detallepedido.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\models\\crearpedidorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\models\\crearpedidorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\models\\agregaralcarritorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\models\\agregaralcarritorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\repository\\interfaces\\ipedido.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\repository\\interfaces\\ipedido.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\repository\\interfaces\\icarrito.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\repository\\interfaces\\icarrito.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\models\\pedido.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\models\\pedido.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\models\\carritoitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\models\\carritoitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\controllers\\usuarioscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\controllers\\usuarioscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\models\\usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\models\\usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\repository\\dao\\paisdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\repository\\dao\\paisdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\models\\registrorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\models\\registrorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\repository\\interfaces\\iproducto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\repository\\interfaces\\iproducto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\models\\producto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\models\\producto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\models\\loginrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\models\\loginrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\models\\pais.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\models\\pais.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\app_api_proyecto\\app_api_proyecto\\models\\categoria.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1768EBB1-E45B-40E3-8006-B0054AEB6D81}|app_API_proyecto\\app_API_proyecto.csproj|solutionrelative:app_api_proyecto\\models\\categoria.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CarritoController.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Controllers\\CarritoController.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Controllers\\CarritoController.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Controllers\\CarritoController.cs",
+              "RelativeToolTip": "app_API_proyecto\\Controllers\\CarritoController.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAAADcAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T23:55:28.218Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Program.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Program.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Program.cs",
+              "RelativeToolTip": "app_API_proyecto\\Program.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T23:57:05.421Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CarritoDAO.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\DAO\\CarritoDAO.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Repository\\DAO\\CarritoDAO.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\DAO\\CarritoDAO.cs",
+              "RelativeToolTip": "app_API_proyecto\\Repository\\DAO\\CarritoDAO.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAcwFwAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T23:50:07.748Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UsuarioDAO.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\DAO\\UsuarioDAO.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Repository\\DAO\\UsuarioDAO.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\DAO\\UsuarioDAO.cs",
+              "RelativeToolTip": "app_API_proyecto\\Repository\\DAO\\UsuarioDAO.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAAwFgAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T20:25:32.283Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PedidosController.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Controllers\\PedidosController.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Controllers\\PedidosController.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Controllers\\PedidosController.cs",
+              "RelativeToolTip": "app_API_proyecto\\Controllers\\PedidosController.cs",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAxwJsAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T23:56:34.509Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ProductoDAO.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\DAO\\ProductoDAO.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Repository\\DAO\\ProductoDAO.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\DAO\\ProductoDAO.cs",
+              "RelativeToolTip": "app_API_proyecto\\Repository\\DAO\\ProductoDAO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-25T00:02:33.823Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PedidoDAO.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\DAO\\PedidoDAO.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Repository\\DAO\\PedidoDAO.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\DAO\\PedidoDAO.cs",
+              "RelativeToolTip": "app_API_proyecto\\Repository\\DAO\\PedidoDAO.cs",
+              "ViewState": "AgIAAFgAAAAAAAAAAAAYwFsAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T23:53:14.159Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CategoriaDAO.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\DAO\\CategoriaDAO.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Repository\\DAO\\CategoriaDAO.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\DAO\\CategoriaDAO.cs",
+              "RelativeToolTip": "app_API_proyecto\\Repository\\DAO\\CategoriaDAO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-20T00:07:49.151Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "DetallePedido.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\DetallePedido.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Models\\DetallePedido.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\DetallePedido.cs",
+              "RelativeToolTip": "app_API_proyecto\\Models\\DetallePedido.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T23:48:05.584Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CrearPedidoRequest.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\CrearPedidoRequest.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Models\\CrearPedidoRequest.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\CrearPedidoRequest.cs",
+              "RelativeToolTip": "app_API_proyecto\\Models\\CrearPedidoRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T23:48:33.307Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AgregarAlCarritoRequest.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\AgregarAlCarritoRequest.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Models\\AgregarAlCarritoRequest.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\AgregarAlCarritoRequest.cs",
+              "RelativeToolTip": "app_API_proyecto\\Models\\AgregarAlCarritoRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T23:46:50.048Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "app_API_proyecto\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAYwEoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-24T00:03:50.642Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "IPedido.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\Interfaces\\IPedido.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Repository\\Interfaces\\IPedido.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\Interfaces\\IPedido.cs",
+              "RelativeToolTip": "app_API_proyecto\\Repository\\Interfaces\\IPedido.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T23:49:33.629Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ICarrito.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\Interfaces\\ICarrito.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Repository\\Interfaces\\ICarrito.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\Interfaces\\ICarrito.cs",
+              "RelativeToolTip": "app_API_proyecto\\Repository\\Interfaces\\ICarrito.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T23:49:11.578Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Pedido.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\Pedido.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Models\\Pedido.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\Pedido.cs",
+              "RelativeToolTip": "app_API_proyecto\\Models\\Pedido.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T23:47:40.323Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "CarritoItem.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\CarritoItem.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Models\\CarritoItem.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\CarritoItem.cs",
+              "RelativeToolTip": "app_API_proyecto\\Models\\CarritoItem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T23:46:19.09Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "UsuariosController.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Controllers\\UsuariosController.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Controllers\\UsuariosController.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Controllers\\UsuariosController.cs",
+              "RelativeToolTip": "app_API_proyecto\\Controllers\\UsuariosController.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAowCAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T04:25:02.812Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Usuario.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\Usuario.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Models\\Usuario.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\Usuario.cs",
+              "RelativeToolTip": "app_API_proyecto\\Models\\Usuario.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T02:51:04.25Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "PaisDAO.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\DAO\\PaisDAO.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Repository\\DAO\\PaisDAO.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\DAO\\PaisDAO.cs",
+              "RelativeToolTip": "app_API_proyecto\\Repository\\DAO\\PaisDAO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T02:52:30.334Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "RegistroRequest.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\RegistroRequest.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Models\\RegistroRequest.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\RegistroRequest.cs",
+              "RelativeToolTip": "app_API_proyecto\\Models\\RegistroRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T02:51:56.638Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "IProducto.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\Interfaces\\IProducto.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Repository\\Interfaces\\IProducto.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Repository\\Interfaces\\IProducto.cs",
+              "RelativeToolTip": "app_API_proyecto\\Repository\\Interfaces\\IProducto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-17T21:52:17.078Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Producto.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\Producto.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Models\\Producto.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\Producto.cs",
+              "RelativeToolTip": "app_API_proyecto\\Models\\Producto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-20T00:07:01.8Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "LoginRequest.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\LoginRequest.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Models\\LoginRequest.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\LoginRequest.cs",
+              "RelativeToolTip": "app_API_proyecto\\Models\\LoginRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T02:51:36.277Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Pais.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\Pais.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Models\\Pais.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\Pais.cs",
+              "RelativeToolTip": "app_API_proyecto\\Models\\Pais.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-20T00:14:16.525Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Categoria.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\Categoria.cs",
+              "RelativeDocumentMoniker": "app_API_proyecto\\Models\\Categoria.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\app_API_proyecto\\app_API_proyecto\\Models\\Categoria.cs",
+              "RelativeToolTip": "app_API_proyecto\\Models\\Categoria.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-20T00:07:34.009Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

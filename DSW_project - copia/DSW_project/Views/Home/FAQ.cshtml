@@ -1,0 +1,189 @@
+﻿@{
+    ViewData["Title"] = "Preguntas Frecuentes";
+}
+
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">Preguntas Frecuentes</h1>
+        <p class="lead">Encuentra respuestas a las dudas más comunes sobre nuestros productos y servicios</p>
+    </div>
+
+    <div class="row g-4">
+        <!-- Sección de Pagos -->
+        <div class="col-lg-6">
+            <div class="card border-primary h-100">
+                <div class="card-header bg-primary text-white">
+                    <h2><i class="bi bi-credit-card me-2"></i> Pagos y Reservas</h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="paymentAccordion">
+                        <!-- Pregunta 1 -->
+                        <div class="accordion-item border-0 mb-3">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#paymentQuestion1">
+                                    ¿Cómo funcionan los pagos en preventa?
+                                </button>
+                            </h3>
+                            <div id="paymentQuestion1" class="accordion-collapse collapse" data-bs-parent="#paymentAccordion">
+                                <div class="accordion-body">
+                                    <p>Las reservas para mangas, cómics, novelas, libros y artbooks en preventa requieren:</p>
+                                    <ul>
+                                        <li><strong>50% de adelanto</strong> del precio total (ej: S/90 → S/45 de reserva)</li>
+                                        <li>El saldo restante se paga al llegar el producto a Perú</li>
+                                    </ul>
+                                    <p>Para figuras:</p>
+                                    <ul>
+                                        <li><strong>S/40 fijos</strong> por unidad como reserva</li>
+                                        <li>Se paga la diferencia al llegar el producto</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta 2 -->
+                        <div class="accordion-item border-0">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#paymentQuestion2">
+                                    ¿Cómo son los pagos para productos en stock?
+                                </button>
+                            </h3>
+                            <div id="paymentQuestion2" class="accordion-collapse collapse" data-bs-parent="#paymentAccordion">
+                                <div class="accordion-body">
+                                    <p>Los productos disponibles en stock requieren:</p>
+                                    <ul>
+                                        <li><strong>Pago del 100%</strong> del valor del producto</li>
+                                        <li><strong>Pago del envío</strong> antes del despacho</li>
+                                    </ul>
+                                    <div class="alert alert-info mt-2">
+                                        <i class="bi bi-info-circle me-2"></i> El costo de envío se calcula según tu ubicación y el servicio elegido.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Envíos -->
+        <div class="col-lg-6">
+            <div class="card border-warning h-100">
+                <div class="card-header bg-warning text-dark">
+                    <h2><i class="bi bi-truck me-2"></i> Envíos y Entregas</h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="shippingAccordion">
+                        <!-- Pregunta 1 -->
+                        <div class="accordion-item border-0 mb-3">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#shippingQuestion1">
+                                    ¿Qué métodos de envío ofrecen?
+                                </button>
+                            </h3>
+                            <div id="shippingQuestion1" class="accordion-collapse collapse" data-bs-parent="#shippingAccordion">
+                                <div class="accordion-body">
+                                    <h5 class="text-primary">OLVA COURIER</h5>
+                                    <ul>
+                                        <li>Lima Metropolitana: S/10.00 (domicilio o recojo en agencia)</li>
+                                        <li>Provincia: S/15.00</li>
+                                    </ul>
+
+                                    <h5 class="text-warning mt-3">SHALOM</h5>
+                                    <ul>
+                                        <li>Lima Metropolitana: S/13.00 (solo recojo en agencia)</li>
+                                        <li>Provincia: S/14.00 a S/25.00</li>
+                                    </ul>
+
+                                    <h5 class="text-success mt-3">Recojo Presencial</h5>
+                                    <ul>
+                                        <li>C.C. Plaza Norte: S/3.00 adicional</li>
+                                        <li>C.C. Arenales: S/5.00 adicional</li>
+                                    </ul>
+                                    <p class="mt-2"><small>*Las fechas se coordinan al llegar tu pedido a Perú</small></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta 2 -->
+                        <div class="accordion-item border-0">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#shippingQuestion2">
+                                    ¿Cómo protegen mis productos durante el envío?
+                                </button>
+                            </h3>
+                            <div id="shippingQuestion2" class="accordion-collapse collapse" data-bs-parent="#shippingAccordion">
+                                <div class="accordion-body">
+                                    <h5 class="text-primary">Productos editoriales (mangas, cómics, libros)</h5>
+                                    <ul>
+                                        <li>Bolsita protectora individual por cada tomo</li>
+                                        <li>Protección adicional en caja de envío</li>
+                                    </ul>
+
+                                    <h5 class="text-warning mt-3">Figuras y coleccionables</h5>
+                                    <ul>
+                                        <li>Envuelto en papel film para sellado</li>
+                                        <li>Protección con burbupack (plástico burbuja)</li>
+                                        <li>Caja resistente con relleno de seguridad</li>
+                                    </ul>
+
+                                    <div class="alert alert-light mt-3">
+                                        <i class="bi bi-check-circle text-success me-2"></i>
+                                        <strong>Proceso completo:</strong> Protección individual → Embalaje en caja → Relleno con material de amortiguación → Cierre seguro
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección de contacto adicional -->
+    <div class="card border-0 shadow-sm mt-5">
+        <div class="card-body text-center p-5">
+            <h3 class="mb-3">¿No encontraste lo que buscabas?</h3>
+            <p class="lead mb-4">Contáctanos directamente y resolveremos tus dudas</p>
+            <a class="btn btn-primary btn-lg px-4 me-2" asp-area="" asp-controller="Home" asp-action="Contacto">
+                <i class="bi bi-headset me-2"></i> Contactar Soporte
+            </a>
+            <a href="https://wa.me/51986670995" class="btn btn-success btn-lg px-4" target="_blank">
+                <i class="bi bi-whatsapp me-2"></i> WhatsApp
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .accordion-button:not(.collapsed) {
+        background-color: rgba(108, 52, 131, 0.1);
+        color: #6c3483;
+        font-weight: 600;
+    }
+
+    .accordion-button:focus {
+        box-shadow: none;
+        border-color: transparent;
+    }
+
+    .card {
+        transition: all 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+    .bg-primary {
+        background-color: #6c3483 !important;
+    }
+
+    .border-primary {
+        border-color: #6c3483 !important;
+    }
+
+    .text-primary {
+        color: #6c3483 !important;
+    }
+</style>

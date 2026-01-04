@@ -1,0 +1,650 @@
+﻿@model IEnumerable<DSW_project.Models.Producto>
+@{
+    ViewData["Title"] = "Panel de Administración - Productos";
+    Layout = "_Layout"; // Utiliza el layout existente de Kitagawa
+
+    // Estadísticas calculadas
+    var totalProductos = Model.Count();
+    var promedioPrecio = Model.Any() ? Model.Average(p => p.Precio) : 0;
+}
+
+<style>
+    .admin-container {
+        max-width: 1400px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+    }
+
+    .admin-header {
+        background: linear-gradient(135deg, #3a0ca3 0%, #4361ee 100%);
+        color: white;
+        padding: 25px 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(58, 12, 163, 0.2);
+    }
+
+    .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        display: flex;
+        align-items: center;
+        border-left: 5px solid;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+        }
+
+    .dark-mode .stat-card {
+        background: #1e1e1e;
+        box-shadow: 0 5px 25px rgba(255, 255, 255, 0.05);
+    }
+
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 20px;
+        font-size: 1.8rem;
+    }
+
+    .stat-text {
+        flex-grow: 1;
+    }
+
+    .stat-number {
+        font-size: 2.2rem;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 5px;
+    }
+
+    .stat-title {
+        color: #6c757d;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+    .dark-mode .stat-title {
+        color: #b7b9cc;
+    }
+
+    .stat-trend {
+        font-size: 0.85rem;
+        margin-top: 5px;
+    }
+
+    .trend-up {
+        color: #28a745;
+    }
+
+    .trend-down {
+        color: #dc3545;
+    }
+
+    .admin-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    .dark-mode .admin-actions {
+        background: #1e1e1e;
+        box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+    }
+
+    .search-container {
+        position: relative;
+        flex-grow: 1;
+        max-width: 450px;
+    }
+
+        .search-container input {
+            padding-left: 50px;
+            border-radius: 25px;
+            border: 2px solid #e9ecef;
+            height: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+            .search-container input:focus {
+                border-color: #4361ee;
+                box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+            }
+
+    .dark-mode .search-container input {
+        background-color: #2d2d2d;
+        border-color: #444;
+        color: #e0e0e0;
+    }
+
+    .search-container i {
+        position: absolute;
+        left: 20px;
+        top: 14px;
+        color: #6c757d;
+        font-size: 1.2rem;
+    }
+
+    .btn-add {
+        background: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
+        border: none;
+        border-radius: 10px;
+        color: white;
+        padding: 12px 25px;
+        font-weight: 600;
+        box-shadow: 0 5px 15px rgba(76, 201, 240, 0.3);
+        height: 50px;
+        white-space: nowrap;
+        transition: all 0.3s ease;
+    }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 201, 240, 0.4);
+            color: white;
+        }
+
+    .filter-buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        border: 2px solid #e9ecef;
+        border-radius: 20px;
+        padding: 8px 20px;
+        background: white;
+        color: #6c757d;
+        transition: all 0.3s ease;
+    }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #4361ee;
+            color: white;
+            border-color: #4361ee;
+        }
+
+    .dark-mode .filter-btn {
+        background: #2d2d2d;
+        border-color: #444;
+        color: #e0e0e0;
+    }
+
+    .products-table-container {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        margin-bottom: 30px;
+    }
+
+    .dark-mode .products-table-container {
+        background: #1e1e1e;
+        box-shadow: 0 10px 30px rgba(255, 255, 255, 0.05);
+    }
+
+    .table-header {
+        background: linear-gradient(135deg, #f8f9fc 0%, #e9ecef 100%);
+        padding: 20px 25px;
+        border-bottom: 2px solid #e3e6f0;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #495057;
+    }
+
+    .dark-mode .table-header {
+        background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+        border-color: #333;
+        color: #e0e0e0;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .table {
+        margin-bottom: 0;
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        .table th {
+            border-top: none;
+            font-weight: 700;
+            color: #495057;
+            padding: 15px 20px;
+            background-color: #f8f9fc;
+            border-bottom: 2px solid #e3e6f0;
+        }
+
+    .dark-mode .table th {
+        background-color: #2d2d2d;
+        color: #e0e0e0;
+        border-color: #333;
+    }
+
+    .table td {
+        padding: 15px 20px;
+        vertical-align: middle;
+        border-color: #e3e6f0;
+        transition: background-color 0.2s ease;
+    }
+
+    .table tbody tr:hover td {
+        background-color: #f8f9fc;
+    }
+
+    .dark-mode .table tbody tr:hover td {
+        background-color: #2d2d2d;
+    }
+
+    .dark-mode .table td {
+        border-color: #333;
+    }
+
+    .dark-mode .table {
+        color: #e0e0e0;
+    }
+
+    .product-image {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 8px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+        .product-image:hover {
+            transform: scale(1.1);
+        }
+
+    .status-badge {
+        padding: 0.5em 1em;
+        font-size: 0.8em;
+        font-weight: 600;
+        border-radius: 20px;
+    }
+
+    .badge-success {
+        background: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
+    }
+
+    .badge-warning {
+        background: linear-gradient(135deg, #ff9a8b 0%, #ff6a88 100%);
+    }
+
+    .badge-secondary {
+        background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+        .action-buttons .btn {
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+            .action-buttons .btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            }
+
+    .pagination-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 25px;
+        border-top: 2px solid #e3e6f0;
+        background: #f8f9fc;
+    }
+
+    .dark-mode .pagination-container {
+        background: #2d2d2d;
+        border-color: #333;
+    }
+
+    .pagination-info {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+    .dark-mode .pagination-info {
+        color: #b7b9cc;
+    }
+
+    .pagination .page-link {
+        border-radius: 8px;
+        margin: 0 4px;
+        border: none;
+        color: #495057;
+        padding: 8px 16px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .dark-mode .pagination .page-link {
+        background-color: #2d2d2d;
+        color: #e0e0e0;
+        border: 1px solid #444;
+    }
+
+    .pagination .page-item.active .page-link {
+        background: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
+        border-color: #4361ee;
+        box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #6c757d;
+    }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+    .dark-mode .empty-state {
+        color: #b7b9cc;
+    }
+
+    @@media (max-width: 1024px) {
+        .stats-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .stats-container {
+            grid-template-columns: 1fr;
+        }
+
+        .admin-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .search-container {
+            max-width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .filter-buttons {
+            justify-content: center;
+        }
+
+        .table th:nth-child(4),
+        .table td:nth-child(4) {
+            display: none;
+        }
+
+        .action-buttons {
+            justify-content: center;
+        }
+
+        .pagination-container {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .table th:nth-child(2),
+        .table td:nth-child(2),
+        .table th:nth-child(5),
+        .table td:nth-child(5) {
+            display: none;
+        }
+
+        .admin-header {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-card {
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-icon {
+            margin-right: 0;
+            margin-bottom: 15px;
+        }
+    }
+</style>
+
+<div class="admin-container">
+    <div class="admin-header">
+        <h1><i class="bi bi-grid-3x3-gap me-2"></i> Panel de Administración - Productos</h1>
+        <p class="mb-0">Gestiona todos los productos de Kitagawa Store desde este panel centralizado</p>
+    </div>
+
+    <!-- Estadísticas rápidas -->
+    <div class="stats-container">
+        <div class="stat-card" style="border-left-color: #4361ee;">
+            <div class="stat-icon" style="background-color: rgba(67, 97, 238, 0.15); color: #4361ee;">
+                <i class="bi bi-grid-3x3"></i>
+            </div>
+            <div class="stat-text">
+                <div class="stat-number">@totalProductos</div>
+                <div class="stat-title">Total Productos</div>
+                <div class="stat-trend trend-up">+5% este mes</div>
+            </div>
+        </div>
+
+
+        <div class="stat-card" style="border-left-color: #f72585;">
+            <div class="stat-icon" style="background-color: rgba(247, 37, 133, 0.15); color: #f72585;">
+                <i class="bi bi-currency-dollar"></i>
+            </div>
+            <div class="stat-text">
+                <div class="stat-number">S/. @promedioPrecio.ToString("0.00")</div>
+                <div class="stat-title">Precio Promedio</div>
+                <div class="stat-trend trend-up">+2% este mes</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="products-table-container">
+        <div class="table-header d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-list-check me-2"></i> Lista de Productos</span>
+            <span class="badge bg-primary">@totalProductos productos</span>
+        </div>
+
+        <div class="admin-actions">
+            <div class="search-container">
+                <i class="bi bi-search"></i>
+                <input type="text" class="form-control" placeholder="Buscar productos por nombre, categoría o ID..." id="searchInput">
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active">Todos</button>
+                <button class="filter-btn">Activos</button>
+                <button class="filter-btn">Inactivos</button>
+                <button class="filter-btn">Sin Stock</button>
+            </div>
+
+            <a class="btn btn-add" asp-action="Create">
+                <i class="bi bi-plus-circle me-2"></i> Nuevo Producto
+            </a>
+        </div>
+
+        <div class="table-container">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Imagen</th>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold">#@item.IdProducto</td>
+                                <td>
+                                    <img src="https://via.placeholder.com/60x60/4361ee/ffffff?text=K" class="product-image" alt="@item.TituloProducto">
+                                </td>
+                                <td>
+                                    <div class="fw-bold">@item.TituloProducto</div>
+                                    <small class="text-muted">
+                                        @{
+                                            string shortDesc = item.Descripcion != null && item.Descripcion.Length > 60 ?
+                                            item.Descripcion.Substring(0, 60) + "..." : item.Descripcion;
+                                        }
+                                        @shortDesc
+                                    </small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">@item.IdCategoria</span>
+                                </td>
+                                <td>
+                                    <span class="fw-bold text-success">S/. @item.Precio.ToString("0.00")</span>
+                                </td>
+                                <td class="action-buttons">
+                                    <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@item.IdProducto" title="Editar">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a class="btn btn-sm btn-outline-info" asp-action="Details" asp-route-id="@item.IdProducto" title="Detalles">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.IdProducto" title="Eliminar">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8">
+                                <div class="empty-state">
+                                    <i class="bi bi-inbox"></i>
+                                    <h4>No hay productos registrados</h4>
+                                    <p>Comienza agregando tu primer producto a la tienda</p>
+                                    <a class="btn btn-add mt-3" asp-action="Create">
+                                        <i class="bi bi-plus-circle me-2"></i> Crear Primer Producto
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Paginación -->
+        @if (Model.Any())
+        {
+            <div class="pagination-container">
+                <div class="pagination-info">
+                    Mostrando 1-@Model.Count() de @totalProductos productos
+                </div>
+                <nav>
+                    <ul class="pagination">
+                        <li class="page-item disabled"><a class="page-link" href="#"><i class="bi bi-chevron-left"></i></a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#"><i class="bi bi-chevron-right"></i></a></li>
+                    </ul>
+                </nav>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Búsqueda en tiempo real
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            const searchText = this.value.toLowerCase();
+            const rows = document.querySelectorAll('tbody tr');
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const title = row.querySelector('td:nth-child(3)').textContent.toLowerCase();
+                const category = row.querySelector('td:nth-child(4)').textContent.toLowerCase();
+                const id = row.querySelector('td:first-child').textContent.toLowerCase();
+
+                if (title.includes(searchText) || category.includes(searchText) || id.includes(searchText)) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            // Actualizar contador
+            document.querySelector('.table-header .badge').textContent = visibleCount + ' productos';
+        });
+
+        // Filtros
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                // Aquí iría la lógica de filtrado real
+                const filterType = this.textContent.trim();
+                alert('Filtrando por: ' + filterType);
+            });
+        });
+
+        // Ajustar el tema según el modo actual
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.body.classList.contains('dark-mode')) {
+                // Asegurar que los elementos se muestren correctamente en modo oscuro
+                document.querySelectorAll('.stat-title').forEach(el => {
+                    el.style.color = '#b7b9cc';
+                });
+            }
+        });
+    </script>
+}

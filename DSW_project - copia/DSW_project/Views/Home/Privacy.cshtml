@@ -1,0 +1,318 @@
+﻿@{
+    ViewData["Title"] = "Política de Privacidad";
+}
+
+<div class="privacy-policy-container">
+    <div class="header-section text-center py-5 bg-primary text-white">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">@ViewData["Title"]</h1>
+            <p class="lead">Última actualización: @DateTime.Now.ToString("dd/MM/yyyy")</p>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card border-0 shadow-sm mb-5">
+                    <div class="card-body p-5">
+                        <section class="mb-5">
+                            <h2 class="mb-4 text-primary"><i class="bi bi-shield-lock me-2"></i> Introducción</h2>
+                            <p>En <strong>Kitagawa Store</strong>, valoramos y respetamos tu privacidad. Esta política describe cómo recopilamos, usamos y protegemos tu información personal cuando visitas nuestro sitio web o utilizas nuestros servicios.</p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="mb-4 text-primary"><i class="bi bi-collection me-2"></i> Información que Recopilamos</h2>
+                            <p>Podemos recopilar los siguientes tipos de información:</p>
+                            <div class="row g-4 mt-3">
+                                <div class="col-md-6">
+                                    <div class="card h-100 border-primary">
+                                        <div class="card-body">
+                                            <h5><i class="bi bi-person-badge text-primary me-2"></i> Información Personal</h5>
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item">Nombre completo</li>
+                                                <li class="list-group-item">Dirección de correo electrónico</li>
+                                                <li class="list-group-item">Dirección de envío</li>
+                                                <li class="list-group-item">Número de teléfono</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card h-100 border-primary">
+                                        <div class="card-body">
+                                            <h5><i class="bi bi-globe2 text-primary me-2"></i> Datos Automáticos</h5>
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item">Dirección IP</li>
+                                                <li class="list-group-item">Tipo de navegador</li>
+                                                <li class="list-group-item">Páginas visitadas</li>
+                                                <li class="list-group-item">Tiempo de visita</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="mb-4 text-primary"><i class="bi bi-gear me-2"></i> Uso de la Información</h2>
+                            <p>Utilizamos tu información para los siguientes propósitos:</p>
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="icon-square bg-primary text-white rounded-circle me-3 p-2">
+                                    <i class="bi bi-cart-check"></i>
+                                </div>
+                                <div>
+                                    <h5>Procesar pedidos y transacciones</h5>
+                                    <p class="mb-0 small">Para completar tus compras y enviar tus productos</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="icon-square bg-primary text-white rounded-circle me-3 p-2">
+                                    <i class="bi bi-headset"></i>
+                                </div>
+                                <div>
+                                    <h5>Servicio al cliente</h5>
+                                    <p class="mb-0 small">Para responder a tus consultas y brindar soporte</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start">
+                                <div class="icon-square bg-primary text-white rounded-circle me-3 p-2">
+                                    <i class="bi bi-megaphone"></i>
+                                </div>
+                                <div>
+                                    <h5>Mejora de nuestros servicios</h5>
+                                    <p class="mb-0 small">Para analizar el uso del sitio y mejorar tu experiencia</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="mb-4 text-primary"><i class="bi bi-share me-2"></i> Compartir Información</h2>
+                            <p>No vendemos ni alquilamos tu información personal a terceros. Solo compartimos información cuando es necesario para:</p>
+                            <ul class="list-group list-group-flush mb-4">
+                                <li class="list-group-item">Proveedores de servicios (ej: empresas de envío)</li>
+                                <li class="list-group-item">Cumplir con requisitos legales</li>
+                                <li class="list-group-item">Proteger nuestros derechos y seguridad</li>
+                            </ul>
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle-fill me-2"></i>
+                                <strong>Proveedores de envío:</strong> Compartimos solo la información necesaria para entregar tus pedidos (nombre, dirección y teléfono).
+                            </div>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="mb-4 text-primary"><i class="bi bi-lock me-2"></i> Seguridad de Datos</h2>
+                            <p>Implementamos medidas de seguridad para proteger tu información:</p>
+                            <div class="row g-4 mt-3">
+                                <div class="col-md-4">
+                                    <div class="card h-100 border-0 shadow-sm text-center p-3">
+                                        <i class="bi bi-encryption text-primary fs-1 mb-3"></i>
+                                        <h5>Encriptación SSL</h5>
+                                        <p class="small">Todos los datos se transmiten de forma segura</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card h-100 border-0 shadow-sm text-center p-3">
+                                        <i class="bi bi-shield-check text-primary fs-1 mb-3"></i>
+                                        <h5>Acceso Restringido</h5>
+                                        <p class="small">Solo personal autorizado accede a tu información</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card h-100 border-0 shadow-sm text-center p-3">
+                                        <i class="bi bi-database-check text-primary fs-1 mb-3"></i>
+                                        <h5>Protección de Datos</h5>
+                                        <p class="small">Almacenamiento seguro en servidores protegidos</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="mb-4 text-primary"><i class="bi bi-cookie me-2"></i> Cookies y Tecnologías Similares</h2>
+                            <p>Utilizamos cookies para mejorar tu experiencia en nuestro sitio web:</p>
+                            <table class="table table-bordered">
+                                <thead class="bg-primary text-white">
+                                    <tr>
+                                        <th>Tipo</th>
+                                        <th>Propósito</th>
+                                        <th>Cómo Controlarlo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Esenciales</td>
+                                        <td>Funcionamiento básico del sitio</td>
+                                        <td>No se pueden desactivar</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Analíticas</td>
+                                        <td>Mejorar nuestro sitio web</td>
+                                        <td>Configuración del navegador</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Marketing</td>
+                                        <td>Mostrar anuncios relevantes</td>
+                                        <td>Configuración de privacidad</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="alert alert-warning mt-3">
+                                <i class="bi bi-gear me-2"></i>
+                                Puedes gestionar tus preferencias de cookies en la configuración de tu navegador.
+                            </div>
+                        </section>
+
+                        <section class="mb-5">
+                            <h2 class="mb-4 text-primary"><i class="bi bi-pencil-square me-2"></i> Tus Derechos</h2>
+                            <p>Tienes derecho a:</p>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start bg-light p-3 rounded">
+                                        <i class="bi bi-eye text-primary fs-4 me-3"></i>
+                                        <div>
+                                            <h5 class="mb-1">Acceso</h5>
+                                            <p class="mb-0 small">Solicitar una copia de tus datos personales</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start bg-light p-3 rounded">
+                                        <i class="bi bi-trash text-primary fs-4 me-3"></i>
+                                        <div>
+                                            <h5 class="mb-1">Eliminación</h5>
+                                            <p class="mb-0 small">Pedir que borremos tu información</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start bg-light p-3 rounded">
+                                        <i class="bi bi-sliders text-primary fs-4 me-3"></i>
+                                        <div>
+                                            <h5 class="mb-1">Rectificación</h5>
+                                            <p class="mb-0 small">Corregir información incorrecta</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start bg-light p-3 rounded">
+                                        <i class="bi bi-x-circle text-primary fs-4 me-3"></i>
+                                        <div>
+                                            <h5 class="mb-1">Oposición</h5>
+                                            <p class="mb-0 small">Oponerte a ciertos usos de tus datos</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="alert alert-info mt-4">
+                                <i class="bi bi-envelope me-2"></i>
+                                Para ejercer estos derechos, contáctanos a <strong>privacidad@mangasupremo.com</strong>
+                            </div>
+                        </section>
+
+                        <section>
+                            <h2 class="mb-4 text-primary"><i class="bi bi-clock-history me-2"></i> Cambios a esta Política</h2>
+                            <p>Podemos actualizar esta política ocasionalmente. Te notificaremos sobre cambios importantes mediante:</p>
+                            <ul class="list-group list-group-flush mb-4">
+                                <li class="list-group-item">Un aviso en nuestro sitio web</li>
+                                <li class="list-group-item">Un correo electrónico (si tenemos tu consentimiento)</li>
+                            </ul>
+                            <div class="alert alert-light border mt-3">
+                                <i class="bi bi-lightbulb me-2"></i>
+                                Te recomendamos revisar esta página periódicamente para estar informado sobre cómo protegemos tu información.
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="/Contacto" class="btn btn-primary btn-lg me-2">
+                        <i class="bi bi-headset me-2"></i>Contáctanos
+                    </a>
+                    <a href="/" class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-house-door me-2"></i>Volver al Inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Estilos generales */
+    .privacy-policy-container {
+        font-family: 'Roboto', sans-serif;
+        line-height: 1.8;
+    }
+
+    .header-section {
+        background: linear-gradient(135deg, #6c3483 0%, #8e44ad 100%);
+    }
+
+    /* Iconos y elementos visuales */
+    .icon-square {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Tarjetas y secciones */
+    section {
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #eee;
+    }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+    .card {
+        transition: all 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+
+    /* Colores temáticos */
+    .bg-primary, .btn-primary {
+        background-color: #6c3483 !important;
+        border-color: #6c3483 !important;
+    }
+
+    .text-primary {
+        color: #6c3483 !important;
+    }
+
+    .border-primary {
+        border-color: #6c3483 !important;
+    }
+
+    /* Tablas */
+    table {
+        font-size: 0.95rem;
+    }
+
+    th {
+        font-weight: 600;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .header-section {
+            padding: 3rem 0;
+        }
+
+        .display-4 {
+            font-size: 2.5rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+    }
+</style>

@@ -1,0 +1,446 @@
+﻿@model DSW_project.Models.RegistroRequest
+@{
+    ViewData["Title"] = "Registrarse - Kitagawa Store";
+}
+
+<div class="container-fluid min-vh-100 py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-6">
+                <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                    <div class="row g-0">
+                        <!-- Panel izquierdo: Beneficios -->
+                        <div class="col-md-5 d-none d-md-block bg-primary text-white">
+                            <div class="h-100 d-flex align-items-center p-4">
+                                <div>
+                                    <div class="text-center mb-4">
+                                        <i class="bi bi-book-half" style="font-size: 2.5rem;"></i>
+                                        <h3 class="fw-bold mt-3">Kitagawa Store</h3>
+                                    </div>
+                                    <h4 class="fw-bold mb-4">¡Únete a nuestra comunidad!</h4>
+                                    <div class="benefit-item mb-3">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div class="bg-white rounded-circle p-2 me-3" style="width: 40px; height: 40px;">
+                                                <i class="bi bi-truck text-primary"></i>
+                                            </div>
+                                            <span>Envíos gratis desde S/. 50.00</span>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item mb-3">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div class="bg-white rounded-circle p-2 me-3" style="width: 40px; height: 40px;">
+                                                <i class="bi bi-percent text-primary"></i>
+                                            </div>
+                                            <span>Descuentos exclusivos</span>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item mb-3">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div class="bg-white rounded-circle p-2 me-3" style="width: 40px; height: 40px;">
+                                                <i class="bi bi-star-fill text-primary"></i>
+                                            </div>
+                                            <span>Acumula puntos en cada compra</span>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div class="bg-white rounded-circle p-2 me-3" style="width: 40px; height: 40px;">
+                                                <i class="bi bi-clock-history text-primary"></i>
+                                            </div>
+                                            <span>Historial de pedidos</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel derecho: Formulario -->
+                        <div class="col-md-7">
+                            <div class="card-body p-4 p-md-5">
+                                <!-- Header -->
+                                <div class="text-center mb-4">
+                                    <h2 class="fw-bold text-primary">Crear Cuenta</h2>
+                                    <p class="text-muted">Completa tus datos para registrarte</p>
+                                </div>
+
+                                <!-- Mensajes -->
+                                @if (ViewBag.Mensaje != null)
+                                {
+                                    <div class="alert alert-info alert-dismissible fade show d-flex align-items-center" role="alert">
+                                        <i class="bi bi-info-circle-fill me-2"></i>
+                                        <div>@ViewBag.Mensaje</div>
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                    </div>
+                                }
+
+                                @if (TempData["SuccessMessage"] != null)
+                                {
+                                    <div class="alert alert-success alert-dismissible fade show d-flex align-items-center" role="alert">
+                                        <i class="bi bi-check-circle-fill me-2"></i>
+                                        <div>@TempData["SuccessMessage"]</div>
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                    </div>
+                                }
+
+                                <form asp-action="Registro" method="post" class="needs-validation" novalidate id="registroForm">
+                                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                                    <!-- Nombre -->
+                                    <div class="mb-3">
+                                        <label asp-for="Nombre" class="form-label fw-semibold">
+                                            <i class="bi bi-person me-2 text-primary"></i>Nombre Completo *
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light">
+                                                <i class="bi bi-person text-muted"></i>
+                                            </span>
+                                            <input asp-for="Nombre" class="form-control"
+                                                   placeholder="Juan Pérez" required />
+                                        </div>
+                                        <span asp-validation-for="Nombre" class="text-danger small"></span>
+                                    </div>
+
+                                    <!-- Email -->
+                                    <div class="mb-3">
+                                        <label asp-for="Correo" class="form-label fw-semibold">
+                                            <i class="bi bi-envelope me-2 text-primary"></i>Correo Electrónico *
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light">
+                                                <i class="bi bi-envelope text-muted"></i>
+                                            </span>
+                                            <input asp-for="Correo" class="form-control"
+                                                   type="email" placeholder="tu@email.com" required />
+                                        </div>
+                                        <span asp-validation-for="Correo" class="text-danger small"></span>
+                                    </div>
+
+                                    <!-- Contraseña -->
+                                    <div class="mb-3">
+                                        <label asp-for="Contraseña" class="form-label fw-semibold">
+                                            <i class="bi bi-lock me-2 text-primary"></i>Contraseña *
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light">
+                                                <i class="bi bi-lock text-muted"></i>
+                                            </span>
+                                            <input asp-for="Contraseña" class="form-control"
+                                                   type="password" id="passwordField" placeholder="Mínimo 6 caracteres" required
+                                                   pattern=".{6,}" />
+                                            <button type="button" class="btn btn-outline-secondary"
+                                                    onclick="togglePassword('passwordField')">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </div>
+                                        <span asp-validation-for="Contraseña" class="text-danger small"></span>
+                                        <div class="password-strength mt-2">
+                                            <div class="progress" style="height: 5px;">
+                                                <div class="progress-bar" id="passwordStrengthBar" role="progressbar" style="width: 0%"></div>
+                                            </div>
+                                            <small class="text-muted" id="passwordStrengthText">Seguridad de la contraseña</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Confirmar Contraseña -->
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold">
+                                            <i class="bi bi-lock-fill me-2 text-primary"></i>Confirmar Contraseña *
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light">
+                                                <i class="bi bi-lock-fill text-muted"></i>
+                                            </span>
+                                            <input type="password" class="form-control"
+                                                   id="confirmPassword" placeholder="Repite tu contraseña" required />
+                                            <button type="button" class="btn btn-outline-secondary"
+                                                    onclick="togglePassword('confirmPassword')">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </div>
+                                        <div id="passwordMatch" class="text-danger small"></div>
+                                    </div>
+
+                                    <!-- Dirección -->
+                                    <div class="mb-3">
+                                        <label asp-for="Direccion" class="form-label fw-semibold">
+                                            <i class="bi bi-house me-2 text-primary"></i>Dirección
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light">
+                                                <i class="bi bi-house text-muted"></i>
+                                            </span>
+                                            <input asp-for="Direccion" class="form-control"
+                                                   placeholder="Av. Principal 123" />
+                                        </div>
+                                        <span asp-validation-for="Direccion" class="text-danger small"></span>
+                                    </div>
+
+                                    <!-- Teléfono -->
+                                    <div class="mb-4">
+                                        <label asp-for="Telefono" class="form-label fw-semibold">
+                                            <i class="bi bi-phone me-2 text-primary"></i>Teléfono
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light">
+                                                <i class="bi bi-phone text-muted"></i>
+                                            </span>
+                                            <input asp-for="Telefono" class="form-control"
+                                                   placeholder="+51 123 456 789" />
+                                        </div>
+                                        <span asp-validation-for="Telefono" class="text-danger small"></span>
+                                    </div>
+
+                                    <!-- Términos y condiciones -->
+                                    <div class="form-check mb-4">
+                                        <input class="form-check-input" type="checkbox" id="terms" required>
+                                        <label class="form-check-label small" for="terms">
+                                            He leído y acepto los <a href="#" class="text-decoration-none" data-bs-toggle="modal" data-bs-target="#terminosModal">términos y condiciones</a> *
+                                        </label>
+                                    </div>
+
+                                    <!-- Newsletter -->
+                                    <div class="form-check mb-4">
+                                        <input class="form-check-input" type="checkbox" id="newsletter">
+                                        <label class="form-check-label small" for="newsletter">
+                                            Suscribirme al newsletter para recibir ofertas exclusivas
+                                        </label>
+                                    </div>
+
+                                    <!-- Botones -->
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-primary btn-lg fw-bold py-3">
+                                            <i class="bi bi-person-plus me-2"></i>Crear Cuenta
+                                        </button>
+                                        <a asp-action="Login" class="btn btn-outline-secondary btn-lg py-3">
+                                            <i class="bi bi-arrow-left me-2"></i>¿Ya tienes cuenta? Inicia Sesión
+                                        </a>
+                                    </div>
+                                </form>
+
+                                <!-- Separador -->
+                                <div class="text-center my-4">
+                                    <span class="text-muted">o regístrate con</span>
+                                </div>
+
+                                <!-- Redes sociales -->
+                                <div class="d-grid gap-2">
+                                    <button type="button" class="btn btn-outline-primary">
+                                        <i class="bi bi-google me-2"></i>Continuar con Google
+                                    </button>
+                                    <button type="button" class="btn btn-outline-dark">
+                                        <i class="bi bi-facebook me-2"></i>Continuar con Facebook
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="text-center mt-4">
+                    <small class="text-white">
+                        © 2024 Kitagawa Store. Todos los derechos reservados.
+                        <a href="#" class="text-white text-decoration-none">Términos</a> •
+                        <a href="#" class="text-white text-decoration-none">Privacidad</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Términos y Condiciones -->
+<div class="modal fade" id="terminosModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Términos y Condiciones</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>1. Aceptación de los Términos</h6>
+                <p>Al registrarte en Kitagawa Store, aceptas nuestros términos y condiciones de uso.</p>
+
+                <h6>2. Uso de la Cuenta</h6>
+                <p>Eres responsable de mantener la confidencialidad de tu cuenta y contraseña.</p>
+
+                <h6>3. Privacidad</h6>
+                <p>Respetamos tu privacidad y protegemos tus datos personales.</p>
+
+                <h6>4. Políticas de Compra</h6>
+                <p>Las compras están sujetas a disponibilidad y políticas de precios.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Función para mostrar/ocultar contraseña
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const icon = event.currentTarget.querySelector('i');
+
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                field.type = 'password';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        }
+
+        // Validación de fuerza de contraseña
+        document.getElementById('passwordField').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('passwordStrengthBar');
+            const strengthText = document.getElementById('passwordStrengthText');
+
+            let strength = 0;
+            let messages = [];
+
+            // Longitud
+            if (password.length >= 6) strength += 25;
+            if (password.length >= 8) strength += 25;
+
+            // Complejidad
+            if (/[A-Z]/.test(password)) strength += 15;
+            if (/[0-9]/.test(password)) strength += 15;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 20;
+
+            // Actualizar barra y texto
+            strengthBar.style.width = strength + '%';
+
+            if (strength < 40) {
+                strengthBar.className = 'progress-bar bg-danger';
+                strengthText.textContent = 'Contraseña débil';
+            } else if (strength < 70) {
+                strengthBar.className = 'progress-bar bg-warning';
+                strengthText.textContent = 'Contraseña media';
+            } else {
+                strengthBar.className = 'progress-bar bg-success';
+                strengthText.textContent = 'Contraseña fuerte';
+            }
+        });
+
+        // Validación de coincidencia de contraseñas
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('passwordField').value;
+            const confirm = this.value;
+            const matchElement = document.getElementById('passwordMatch');
+
+            if (confirm && password !== confirm) {
+                matchElement.textContent = 'Las contraseñas no coinciden';
+            } else {
+                matchElement.textContent = '';
+            }
+        });
+
+        // Validación antes del envío
+        document.getElementById('registroForm').addEventListener('submit', function(e) {
+            const password = document.getElementById('passwordField').value;
+            const confirm = document.getElementById('confirmPassword').value;
+
+            if (password !== confirm) {
+                e.preventDefault();
+                document.getElementById('passwordMatch').textContent = 'Las contraseñas deben coincidir';
+                document.getElementById('confirmPassword').focus();
+            }
+        });
+
+        // Validación Bootstrap
+        (function () {
+            'use strict'
+            const forms = document.querySelectorAll('.needs-validation')
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })();
+
+        // Animaciones de entrada
+        document.addEventListener('DOMContentLoaded', function() {
+            const formElements = document.querySelectorAll('.form-control, .btn, .form-check-input');
+            formElements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, index * 50);
+            });
+        });
+    </script>
+
+    <style>
+        .min-vh-100 {
+            min-height: 100vh;
+        }
+
+        .card {
+            border: none;
+        }
+
+        .form-control {
+            border-left: 0;
+        }
+
+            .form-control:focus {
+                border-color: #0d6efd;
+                box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+            }
+
+        .input-group-text {
+            background-color: #f8f9fa;
+            border-right: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3a0ca3 0%, #4361ee 100%);
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(58, 12, 163, 0.4);
+            }
+
+        .benefit-item {
+            transition: transform 0.3s ease;
+        }
+
+            .benefit-item:hover {
+                transform: translateX(5px);
+            }
+
+        .password-strength .progress {
+            background-color: #e9ecef;
+            border-radius: 3px;
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .container-fluid {
+                background: linear-gradient(135deg, #3a0ca3 0%, #4361ee 100%);
+            }
+
+            .card {
+                border-radius: 1rem;
+            }
+        }
+    </style>
+}

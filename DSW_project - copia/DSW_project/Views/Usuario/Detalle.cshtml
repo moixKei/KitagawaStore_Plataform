@@ -1,0 +1,353 @@
+﻿@model DSW_project.Models.Usuario
+@{
+    ViewData["Title"] = "Detalles de Usuario - Kitagawa Store";
+    Layout = "_Layout"; // Asumiendo layout de administración
+}
+
+<div class="container-fluid px-4">
+    <!-- Header -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">
+            <i class="bi bi-person-badge me-2"></i>Detalles de Usuario
+        </h1>
+        <div>
+            <a asp-action="ListaUsuarios" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i>Volver a la Lista
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Columna izquierda: Información del usuario -->
+        <div class="col-xl-8 col-lg-7">
+            <!-- Tarjeta de información básica -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="bi bi-info-circle me-1"></i>Información Básica
+                    </h6>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-gear"></i> Acciones
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i>Editar Usuario</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-envelope me-2"></i>Enviar Email</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                @if (Model.Activo)
+                                {
+                                    <a class="dropdown-item text-warning" href="#"><i class="bi bi-person-x me-2"></i>Desactivar Usuario</a>
+                                }
+                                else
+                                {
+                                    <a class="dropdown-item text-success" href="#"><i class="bi bi-person-check me-2"></i>Activar Usuario</a>
+                                }
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 text-center mb-4">
+                            <div class="avatar-circle-lg bg-primary text-white mx-auto mb-3">
+                                @Model.Nombre.Substring(0, 1).ToUpper()
+                            </div>
+                            <h5 class="fw-bold">@Model.Nombre</h5>
+                            <span class="badge @GetRoleBadgeClass(Model.Rol)">@Model.Rol</span>
+                            <div class="mt-2">
+                                <span class="badge @(Model.Activo ? "bg-success" : "bg-danger")">
+                                    @(Model.Activo ? "Activo" : "Inactivo")
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <label class="fw-bold text-primary">ID de Usuario</label>
+                                    <p class="text-muted">@Model.IdUsuario</p>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label class="fw-bold text-primary">Email</label>
+                                    <p class="text-muted">
+                                        <a href="mailto:@Model.Correo" class="text-decoration-none">
+                                            <i class="bi bi-envelope me-1"></i>@Model.Correo
+                                        </a>
+                                    </p>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label class="fw-bold text-primary">Teléfono</label>
+                                    <p class="text-muted">
+                                        @if (!string.IsNullOrEmpty(Model.Telefono))
+                                        {
+                                            <a href="tel:@Model.Telefono" class="text-decoration-none">
+                                                <i class="bi bi-telephone me-1"></i>@Model.Telefono
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">No especificado</span>
+                                        }
+                                    </p>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label class="fw-bold text-primary">Fecha de Registro</label>
+                                    <p class="text-muted">
+                                        <i class="bi bi-calendar me-1"></i>@Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")
+                                    </p>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label class="fw-bold text-primary">Último Login</label>
+                                    <p class="text-muted">
+                                        @if (Model.UltimoLogin.HasValue)
+                                        {
+                                            <i class="bi bi-clock-history me-1"></i>
+
+                                            @Model.UltimoLogin.Value.ToString("dd/MM/yyyy HH:mm")
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Nunca ha iniciado sesión</span>
+                                        }
+                                    </p>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="fw-bold text-primary">Dirección</label>
+                                    <p class="text-muted">
+                                        @if (!string.IsNullOrEmpty(Model.Direccion))
+                                        {
+                                            <i class="bi bi-geo-alt me-1"></i>
+
+                                            @Model.Direccion
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">No especificada</span>
+                                        }
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta de actividad reciente (ejemplo) -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="bi bi-clock-history me-1"></i>Actividad Reciente
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="text-center py-4">
+                        <i class="bi bi-graph-up text-muted" style="font-size: 2rem;"></i>
+                        <p class="text-muted mt-2">Aquí se mostrará la actividad reciente del usuario</p>
+                        <small class="text-muted">(Funcionalidad en desarrollo)</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna derecha: Estadísticas y acciones -->
+        <div class="col-xl-4 col-lg-5">
+            <!-- Tarjeta de estadísticas -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="bi bi-bar-chart me-1"></i>Estadísticas
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="stat-item mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Total de Pedidos</span>
+                            <span class="fw-bold">15</span>
+                        </div>
+                        <div class="progress mt-1" style="height: 5px;">
+                            <div class="progress-bar bg-success" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Pedidos Activos</span>
+                            <span class="fw-bold">3</span>
+                        </div>
+                        <div class="progress mt-1" style="height: 5px;">
+                            <div class="progress-bar bg-info" style="width: 20%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Valor Total</span>
+                            <span class="fw-bold">S/. 1,250.00</span>
+                        </div>
+                        <div class="progress mt-1" style="height: 5px;">
+                            <div class="progress-bar bg-warning" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Miembro desde</span>
+                            <span class="fw-bold">@((DateTime.Now - Model.FechaRegistro).Days) días</span>
+                        </div>
+                        <div class="progress mt-1" style="height: 5px;">
+                            <div class="progress-bar bg-primary" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta de acciones rápidas -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="bi bi-lightning me-1"></i>Acciones Rápidas
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="#" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-pencil me-1"></i>Editar Perfil
+                        </a>
+                        <a href="#" class="btn btn-outline-info btn-sm">
+                            <i class="bi bi-envelope me-1"></i>Enviar Mensaje
+                        </a>
+                        <a href="#" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-cart me-1"></i>Ver Pedidos
+                        </a>
+                        @if (Model.Activo)
+                        {
+                            <button class="btn btn-outline-warning btn-sm">
+                                <i class="bi bi-person-x me-1"></i>Desactivar
+                            </button>
+                        }
+                        else
+                        {
+                            <button class="btn btn-outline-success btn-sm">
+                                <i class="bi bi-person-check me-1"></i>Activar
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta de información del sistema -->
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="bi bi-database me-1"></i>Información del Sistema
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="system-info">
+                        <div class="info-item mb-2">
+                            <small class="text-muted">Creado el</small>
+                            <div>@Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")</div>
+                        </div>
+                        <div class="info-item mb-2">
+                            <small class="text-muted">Última actualización</small>
+                            <div>@DateTime.Now.ToString("dd/MM/yyyy HH:mm")</div>
+                        </div>
+                        <div class="info-item">
+                            <small class="text-muted">ID de referencia</small>
+                            <div class="font-monospace small">USR-@Model.IdUsuario.ToString("D4")</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Funciones JavaScript para interactividad
+        function editUser() {
+            alert('Funcionalidad de edición en desarrollo');
+        }
+
+        function sendEmail() {
+            window.location.href = 'mailto:@Model.Correo';
+        }
+
+        function toggleUserStatus() {
+            const newStatus = @Model.Activo.ToString().ToLower() ? 'desactivar' : 'activar';
+            if (confirm(`¿Estás seguro de que deseas ${newStatus} este usuario?`)) {
+                // Aquí iría la llamada AJAX para cambiar el estado
+                alert(`Usuario ${newStatus}do correctamente`);
+            }
+        }
+
+        // Inicializar tooltips
+        $(document).ready(function() {
+            $('[data-bs-toggle="tooltip"]').tooltip();
+        });
+    </script>
+}
+
+@functions {
+    public string GetRoleBadgeClass(string role)
+    {
+        return role switch
+        {
+            "Administrador" => "bg-danger",
+            "Editor" => "bg-warning",
+            "Cliente" => "bg-primary",
+            _ => "bg-secondary"
+        };
+    }
+}
+
+<style>
+    .avatar-circle-lg {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 2rem;
+    }
+
+    .stat-item {
+        padding: 0.5rem 0;
+    }
+
+    .system-info .info-item {
+        border-left: 3px solid #4e73df;
+        padding-left: 1rem;
+    }
+
+    .card {
+        border: none;
+        border-radius: 0.5rem;
+    }
+
+    .card-header {
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #e3e6f0;
+    }
+
+    .progress {
+        background-color: #eaecf4;
+    }
+
+    .dropdown-menu {
+        border-radius: 0.5rem;
+        box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    }
+
+    @@media (max-width: 768px) {
+        .avatar-circle-lg {
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+        }
+
+        .card-body {
+            padding: 1rem;
+        }
+    }
+</style>

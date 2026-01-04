@@ -1,0 +1,431 @@
+﻿@model DSW_project.Models.CrearPedidoRequest
+@{
+    ViewData["Title"] = "Confirmar Pedido - Kitagawa Store";
+    var subtotal = Model.Total;
+    var costoEnvioInicial = Model.MetodoEnvio == "Express" ? 25 : Model.MetodoEnvio == "Recojo" ? 0 : 15;
+    var totalFinal = subtotal + costoEnvioInicial;
+}
+
+<div class="container mt-4">
+    <!-- Progreso de compra -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="d-flex justify-content-center">
+                <div class="text-center position-relative" style="max-width: 500px; width: 100%;">
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 66%;" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="d-flex justify-content-between mt-2">
+                        <div class="d-flex flex-column align-items-center">
+                            <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                <i class="bi bi-cart-check"></i>
+                            </div>
+                            <small class="mt-1">Carrito</small>
+                        </div>
+                        <div class="d-flex flex-column align-items-center">
+                            <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                <i class="bi bi-pencil-square"></i>
+                            </div>
+                            <small class="mt-1">Confirmar</small>
+                        </div>
+                        <div class="d-flex flex-column align-items-center">
+                            <div class="rounded-circle bg-light border text-muted d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                <i class="bi bi-credit-card"></i>
+                            </div>
+                            <small class="mt-1">Pago</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h3 class="card-title mb-0">
+                        <i class="bi bi-check-circle-fill me-2"></i>Confirmar Pedido
+                    </h3>
+                </div>
+
+                <div class="card-body p-4">
+                    <!-- Mensajes de error -->
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                            <div>@TempData["ErrorMessage"]</div>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <div class="row">
+                        <!-- Columna izquierda: Información del cliente -->
+                        <div class="col-md-6">
+                            <div class="card mb-4 border-0 shadow-sm">
+                                <div class="card-header bg-light py-3">
+                                    <h5 class="mb-0">
+                                        <i class="bi bi-person-badge me-2"></i>Información del Cliente
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold text-primary">Nombre completo</label>
+                                        <p class="form-control-plaintext p-2 bg-light rounded">@Model.NombreCliente</p>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold text-primary">Correo electrónico</label>
+                                        <p class="form-control-plaintext p-2 bg-light rounded">@Model.CorreoElectronico</p>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold text-primary">Teléfono de contacto</label>
+                                        <p class="form-control-plaintext p-2 bg-light rounded">@(string.IsNullOrEmpty(Model.TelefonoContacto) ? "No especificado" : Model.TelefonoContacto)</p>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold text-primary">Dirección de envío</label>
+                                        <div class="p-2 bg-light rounded">
+                                            @(string.IsNullOrEmpty(Model.DireccionEntrega) ? "No especificada" : Model.DireccionEntrega)
+                                        </div>
+                                    </div>
+
+                                    <div class="text-end">
+                                        <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#editarInfoModal">
+                                            <i class="bi bi-pencil me-1"></i>Editar información
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Métodos de pago y envío -->
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-header bg-light py-3">
+                                    <h5 class="mb-0">
+                                        <i class="bi bi-credit-card me-2"></i>Método de Pago y Envío
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <form asp-action="Crear" method="post" id="pedidoForm">
+                                        <input type="hidden" asp-for="IdCliente" />
+                                        <input type="hidden" asp-for="NombreCliente" />
+                                        <input type="hidden" asp-for="CorreoElectronico" />
+                                        <input type="hidden" asp-for="DireccionEntrega" />
+                                        <input type="hidden" asp-for="TelefonoContacto" />
+
+                                        @for (int i = 0; i < Model.Items.Count; i++)
+                                        {
+                                            <input type="hidden" asp-for="Items[i].IdProducto" />
+                                            <input type="hidden" asp-for="Items[i].ProductoNombre" />
+                                            <input type="hidden" asp-for="Items[i].PrecioUnitario" />
+                                            <input type="hidden" asp-for="Items[i].Cantidad" />
+                                            <input type="hidden" asp-for="Items[i].ImagenUrl" />
+                                        }
+
+                                        <!-- Método de Pago -->
+                                        <div class="mb-4">
+                                            <label asp-for="MetodoPago" class="form-label fw-bold text-primary">Método de Pago</label>
+                                            <div class="btn-group-vertical w-100" role="group">
+                                                <input type="radio" class="btn-check" name="MetodoPago" id="tarjeta" value="Tarjeta" autocomplete="off" checked="@(Model.MetodoPago == "Tarjeta")">
+                                                <label class="btn btn-outline-primary text-start d-flex align-items-center" for="tarjeta">
+                                                    <i class="bi bi-credit-card me-2"></i>
+                                                    <div>
+                                                        <div>Tarjeta de Crédito/Débito</div>
+                                                        <small class="text-muted">Pago seguro con tarjeta</small>
+                                                    </div>
+                                                </label>
+
+                                                <input type="radio" class="btn-check" name="MetodoPago" id="paypal" value="Paypal" autocomplete="off" checked="@(Model.MetodoPago == "Paypal")">
+                                                <label class="btn btn-outline-primary text-start d-flex align-items-center" for="paypal">
+                                                    <i class="bi bi-paypal me-2"></i>
+                                                    <div>
+                                                        <div>PayPal</div>
+                                                        <small class="text-muted">Pago rápido y seguro</small>
+                                                    </div>
+                                                </label>
+
+                                                <input type="radio" class="btn-check" name="MetodoPago" id="transferencia" value="Transferencia" autocomplete="off" checked="@(Model.MetodoPago == "Transferencia")">
+                                                <label class="btn btn-outline-primary text-start d-flex align-items-center" for="transferencia">
+                                                    <i class="bi bi-bank me-2"></i>
+                                                    <div>
+                                                        <div>Transferencia Bancaria</div>
+                                                        <small class="text-muted">Transferencia directa</small>
+                                                    </div>
+                                                </label>
+
+                                                <input type="radio" class="btn-check" name="MetodoPago" id="efectivo" value="Efectivo" autocomplete="off" checked="@(Model.MetodoPago == "Efectivo")">
+                                                <label class="btn btn-outline-primary text-start d-flex align-items-center" for="efectivo">
+                                                    <i class="bi bi-cash-coin me-2"></i>
+                                                    <div>
+                                                        <div>Efectivo contra entrega</div>
+                                                        <small class="text-muted">Paga al recibir tu pedido</small>
+                                                    </div>
+                                                </label>
+                                            </div>
+                                            <span asp-validation-for="MetodoPago" class="text-danger small"></span>
+                                        </div>
+
+                                        <!-- Método de Envío -->
+                                        <div class="mb-4">
+                                            <label asp-for="MetodoEnvio" class="form-label fw-bold text-primary">Método de Envío</label>
+                                            <div class="btn-group-vertical w-100" role="group">
+                                                <input type="radio" class="btn-check" name="MetodoEnvio" id="estandar" value="Estándar" autocomplete="off" checked="@(Model.MetodoEnvio == "Estándar")">
+                                                <label class="btn btn-outline-primary text-start d-flex align-items-center" for="estandar">
+                                                    <i class="bi bi-truck me-2"></i>
+                                                    <div>
+                                                        <div>Envío Estándar</div>
+                                                        <small class="text-muted">3-5 días - S/. 15.00</small>
+                                                    </div>
+                                                </label>
+
+                                                <input type="radio" class="btn-check" name="MetodoEnvio" id="express" value="Express" autocomplete="off" checked="@(Model.MetodoEnvio == "Express")">
+                                                <label class="btn btn-outline-primary text-start d-flex align-items-center" for="express">
+                                                    <i class="bi bi-lightning me-2"></i>
+                                                    <div>
+                                                        <div>Envío Express</div>
+                                                        <small class="text-muted">1-2 días - S/. 25.00</small>
+                                                    </div>
+                                                </label>
+
+                                                <input type="radio" class="btn-check" name="MetodoEnvio" id="recojo" value="Recojo" autocomplete="off" checked="@(Model.MetodoEnvio == "Recojo")">
+                                                <label class="btn btn-outline-primary text-start d-flex align-items-center" for="recojo">
+                                                    <i class="bi bi-shop me-2"></i>
+                                                    <div>
+                                                        <div>Recojo en Tienda</div>
+                                                        <small class="text-muted">Gratis - Disponible en 24h</small>
+                                                    </div>
+                                                </label>
+                                            </div>
+                                            <span asp-validation-for="MetodoEnvio" class="text-danger small"></span>
+                                        </div>
+
+                                        <!-- Términos y condiciones -->
+                                        <div class="form-check mb-4">
+                                            <input class="form-check-input" type="checkbox" asp-for="AceptaTerminos" required>
+                                            <label class="form-check-label">
+                                                Acepto los <a href="#" class="text-decoration-none" data-bs-toggle="modal" data-bs-target="#terminosModal">términos y condiciones</a>
+                                                y las <a href="#" class="text-decoration-none" data-bs-toggle="modal" data-bs-target="#privacidadModal">políticas de privacidad</a>
+                                            </label>
+                                            <span asp-validation-for="AceptaTerminos" class="text-danger small"></span>
+                                        </div>
+
+                                        <div class="d-grid">
+                                            <button type="submit" class="btn btn-success btn-lg py-3">
+                                                <i class="bi bi-check-circle-fill me-2"></i>Confirmar y Proceder al Pago
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Columna derecha: Resumen del pedido -->
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm sticky-top" style="top: 100px;">
+                                <div class="card-header bg-light py-3">
+                                    <h5 class="mb-0">
+                                        <i class="bi bi-receipt me-2"></i>Resumen del Pedido
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <h6 class="text-muted mb-3">Productos (@Model.Items.Count)</h6>
+
+                                    <div class="productos-list" style="max-height: 300px; overflow-y: auto;">
+                                        @foreach (var item in Model.Items)
+                                        {
+                                            <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                                                <div class="d-flex align-items-center">
+                                                    <img src="@item.ImagenUrl" alt="@item.ProductoNombre"
+                                                         class="rounded me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                                    <div>
+                                                        <div class="fw-bold">@item.ProductoNombre</div>
+                                                        <small class="text-muted">Cantidad: @item.Cantidad</small>
+                                                        <div class="text-success small">S/. @item.PrecioUnitario.ToString("0.00") c/u</div>
+                                                    </div>
+                                                </div>
+                                                <div class="text-end">
+                                                    <div class="fw-bold text-primary">S/. @item.Subtotal.ToString("0.00")</div>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+
+                                    <div class="mt-4">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>Subtotal:</span>
+                                            <span class="fw-bold">S/. @subtotal.ToString("0.00")</span>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>Envío:</span>
+                                            <span class="fw-bold" id="costo-envio">S/. @costoEnvioInicial.ToString("0.00")</span>
+                                        </div>
+
+                                        @if (subtotal >= 50)
+                                        {
+                                            <div class="d-flex justify-content-between mb-2 text-success">
+                                                <span>Descuento envío:</span>
+                                                <span class="fw-bold">-S/. 15.00</span>
+                                            </div>
+                                        }
+
+                                        <hr>
+
+                                        <div class="d-flex justify-content-between mb-3">
+                                            <span class="h5">Total:</span>
+                                            <span class="h5 text-primary" id="total-final">
+                                                S/. @totalFinal.ToString("0.00")
+                                            </span>
+                                        </div>
+
+                                        <!-- Información de seguridad -->
+                                        <div class="alert alert-light border mt-4">
+                                            <div class="d-flex align-items-center">
+                                                <i class="bi bi-shield-check text-success me-2"></i>
+                                                <div>
+                                                    <small class="text-muted">
+                                                        <strong>Compra protegida</strong> · Política de devolución 30 días ·
+                                                        <a href="#" class="text-decoration-none">Más información</a>
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-light py-3">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <a href="@Url.Action("Index", "Carrito")" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-2"></i>Volver al Carrito
+                            </a>
+                        </div>
+                        <div class="col-auto">
+                            <small class="text-muted">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Tus datos están protegidos y encriptados
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para editar información -->
+<div class="modal fade" id="editarInfoModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Información</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Para editar tu información personal, por favor regresa a tu perfil de usuario.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <a href="@Url.Action("Perfil", "Usuario")" class="btn btn-primary">Ir a Mi Perfil</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Actualizar costo de envío cuando cambia la selección
+        document.querySelectorAll('input[name="MetodoEnvio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                let costoEnvio = 15;
+                if (this.value === 'Express') costoEnvio = 25;
+                if (this.value === 'Recojo') costoEnvio = 0;
+
+                document.getElementById('costo-envio').textContent = `S/. ${costoEnvio.toFixed(2)}`;
+
+                const subtotal = @subtotal;
+                let totalFinal = subtotal + costoEnvio;
+
+                // Aplicar descuento de envío gratis si aplica
+                if (subtotal >= 50 && this.value !== 'Recojo') {
+                    totalFinal -= 15;
+                    document.getElementById('costo-envio').innerHTML = `
+                        <span class="text-decoration-line-through text-muted me-1">S/. ${costoEnvio.toFixed(2)}</span>
+                        <span class="text-success">GRATIS</span>
+                    `;
+                }
+
+                document.getElementById('total-final').textContent = `S/. ${totalFinal.toFixed(2)}`;
+            });
+        });
+
+        // Validación del formulario
+        document.getElementById('pedidoForm').addEventListener('submit', function(e) {
+            const terminosAceptados = document.querySelector('input[name="AceptaTerminos"]').checked;
+            if (!terminosAceptados) {
+                e.preventDefault();
+                alert('Debes aceptar los términos y condiciones para continuar.');
+            }
+        });
+
+        // Inicializar tooltips
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    </script>
+
+    <style>
+        .card {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .btn-check:checked + .btn {
+            border-color: var(--bs-primary);
+            background-color: rgba(var(--bs-primary-rgb), 0.1);
+        }
+
+        .form-control-plaintext {
+            padding: 0.5rem;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+        }
+
+        .sticky-top {
+            z-index: 1020;
+        }
+
+        .productos-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .productos-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .productos-list::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+
+            .productos-list::-webkit-scrollbar-thumb:hover {
+                background: #a8a8a8;
+            }
+    </style>
+}

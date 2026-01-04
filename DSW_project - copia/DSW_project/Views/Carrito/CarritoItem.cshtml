@@ -1,0 +1,75 @@
+﻿@model CarritoItem
+
+<div class="card mb-3 border-0 shadow-sm carrito-item" data-producto-id="@Model.IdProducto">
+    <div class="row g-0">
+        <div class="col-md-2">
+            <img src="@Model.ImagenUrl" class="img-fluid rounded-start" alt="@Model.ProductoNombre"
+                 style="height: 120px; object-fit: cover; width: 100%;">
+        </div>
+        <div class="col-md-6">
+            <div class="card-body">
+                <h6 class="card-title fw-bold">@Model.ProductoNombre</h6>
+                <p class="card-text text-success mb-1 fw-semibold">S/. @Model.PrecioUnitario.ToString("0.00")</p>
+                <p class="card-text small text-muted mb-2">@Model.IdProducto</p>
+
+                <div class="d-flex align-items-center">
+                    <span class="me-2 small fw-medium">Cantidad:</span>
+                    <div class="input-group input-group-sm" style="width: 120px;">
+                        <button class="btn btn-outline-secondary" type="button"
+                                onclick="actualizarCantidad(@Model.IdProducto, @Model.Cantidad - 1)"
+                        @(Model.Cantidad <= 1 ? "disabled" : "")>
+                            <i class="bi bi-dash"></i>
+                        </button>
+                        <input type="number" class="form-control text-center cantidad-input"
+                               value="@Model.Cantidad" min="1" max="10"
+                               onchange="actualizarCantidad(@Model.IdProducto, this.value)"
+                               onkeyup="this.value = Math.max(1, Math.min(10, this.value))">
+                        <button class="btn btn-outline-secondary" type="button"
+                                onclick="actualizarCantidad(@Model.IdProducto, @Model.Cantidad + 1)"
+                        @(Model.Cantidad >= 10 ? "disabled" : "")>
+                            <i class="bi bi-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-body h-100 d-flex flex-column justify-content-between align-items-end">
+                <div class="text-end w-100">
+                    <p class="h6 text-primary mb-1">S/. <span class="subtotal">@Model.Subtotal.ToString("0.00")</span></p>
+                    <small class="text-muted">@Model.Cantidad x S/. @Model.PrecioUnitario.ToString("0.00")</small>
+                </div>
+                <button class="btn btn-outline-danger btn-sm mt-2"
+                        onclick="eliminarProducto(@Model.IdProducto)">
+                    <i class="bi bi-trash me-1"></i> Eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .carrito-item {
+        transition: all 0.2s ease;
+    }
+
+        .carrito-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+        }
+
+    .cantidad-input {
+        -moz-appearance: textfield;
+        height: 31px;
+    }
+
+        .cantidad-input::-webkit-outer-spin-button,
+        .cantidad-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+    .input-group .btn {
+        padding: 0.25rem 0.5rem;
+    }
+</style>

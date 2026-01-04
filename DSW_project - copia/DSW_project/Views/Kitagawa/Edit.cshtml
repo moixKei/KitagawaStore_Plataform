@@ -1,0 +1,340 @@
+﻿@model DSW_project.Models.Producto
+
+@{
+    ViewData["Title"] = "Editar Producto";
+    Layout = "_Layout";
+
+    var isSuccess = ViewBag.isSuccess != null ? (bool)ViewBag.isSuccess : false;
+}
+
+    <style>
+        .admin-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #4e73df 0%, #6f42c1 100%);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+            border: none;
+            margin-bottom: 20px;
+        }
+
+        .dark-mode .card {
+            background: #1e1e1e;
+        }
+
+        .card-header {
+            background: linear-gradient(180deg, #f8f9fc 0%, #fff 100%);
+            border-bottom: 1px solid #e3e6f0;
+            font-weight: 600;
+            padding: 15px 20px;
+            border-radius: 10px 10px 0 0 !important;
+        }
+
+        .dark-mode .card-header {
+            background: linear-gradient(180deg, #1a1a1a 0%, #1e1e1e 100%);
+            border-color: #333;
+            color: #e0e0e0;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #5a5c69;
+            margin-bottom: 8px;
+        }
+
+        .dark-mode .form-label {
+            color: #e0e0e0;
+        }
+
+        .form-control {
+            border-radius: 6px;
+            padding: 10px 15px;
+            border: 1px solid #d1d3e2;
+            transition: all 0.3s;
+        }
+
+        .dark-mode .form-control {
+            background-color: #1e1e1e;
+            border-color: #444;
+            color: #e0e0e0;
+        }
+
+        .form-control:focus {
+            border-color: #4e73df;
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+        }
+
+        .dark-mode .form-control:focus {
+            background-color: #1e1e1e;
+        }
+
+        .form-control:read-only {
+            background-color: #f8f9fc;
+            color: #6e707e;
+        }
+
+        .dark-mode .form-control:read-only {
+            background-color: #2a2a2a;
+            color: #a0a0a0;
+        }
+
+        .validation-summary {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .dark-mode .validation-summary {
+            background-color: #2c0b0e;
+            color: #f1aeb5;
+        }
+
+        .field-validation-error {
+            color: #e74a3b;
+            font-size: 0.875rem;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn-save {
+            background: linear-gradient(to right, #1cc88a, #17a673);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            padding: 10px 20px;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(28, 200, 138, 0.3);
+            transition: all 0.3s;
+        }
+
+            .btn-save:hover {
+                background: linear-gradient(to right, #17a673, #148c63);
+                box-shadow: 0 4px 6px rgba(28, 200, 138, 0.4);
+                transform: translateY(-2px);
+            }
+
+        .btn-back {
+            background: linear-gradient(to right, #6c757d, #5a6268);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            padding: 10px 20px;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(108, 117, 125, 0.3);
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+            .btn-back:hover {
+                background: linear-gradient(to right, #5a6268, #4e555b);
+                box-shadow: 0 4px 6px rgba(108, 117, 125, 0.4);
+                transform: translateY(-2px);
+                color: white;
+            }
+
+        .alert-message {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background-color: #d1e7dd;
+            color: #0f5132;
+            border: 1px solid #badbcc;
+        }
+
+        .dark-mode .alert-success {
+            background-color: #0f5132;
+            color: #d1e7dd;
+            border-color: #0c4128;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c2c7;
+        }
+
+        .dark-mode .alert-error {
+            background-color: #2c0b0e;
+            color: #f1aeb5;
+            border-color: #842029;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            display: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #4e73df;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @@keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .btn-container
+
+        {
+            flex-direction: column;
+        }
+
+        .btn-back, .btn-save {
+            width: 100%;
+            text-align: center;
+            justify-content: center;
+        }
+
+        }
+    </style>
+
+<div class="admin-container">
+    <div class="admin-header">
+        <h1><i class="bi bi-pencil-square me-2"></i> Editar Producto</h1>
+        <p class="mb-0">Actualiza la información del producto seleccionado</p>
+    </div>
+
+    <!-- Mensajes de confirmación o error -->
+    <div id="successMessage" class="alert-message alert-success" style="@(isSuccess ? "display:block;" : "")">
+        <i class="bi bi-check-circle-fill me-2"></i> <span id="messageText">@ViewBag.mensaje</span>
+    </div>
+
+    <div id="errorMessage" class="alert-message alert-error" style="@(!isSuccess && !string.IsNullOrEmpty(ViewBag.mensaje) ? "display:block;" : "")">
+        <i class="bi bi-exclamation-circle-fill me-2"></i> <span id="errorText">@ViewBag.mensaje</span>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div class="text-white mt-3">Actualizando producto...</div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <i class="bi bi-pencil me-2"></i> Editar Información del Producto
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" id="editForm">
+                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+                <input type="hidden" asp-for="IdProducto" />
+
+                <div class="form-group">
+                    <label asp-for="IdProducto" class="form-label"></label>
+                    <input asp-for="IdProducto" class="form-control" readonly />
+                    <span asp-validation-for="IdProducto" class="field-validation-error"></span>
+                    <div class="form-text">El ID del producto no se puede modificar.</div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="TituloProducto" class="form-label"></label>
+                    <input asp-for="TituloProducto" class="form-control" placeholder="Ej: Manga Naruto Vol. 1" />
+                    <span asp-validation-for="TituloProducto" class="field-validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Descripcion" class="form-label"></label>
+                    <textarea asp-for="Descripcion" class="form-control" rows="4" placeholder="Describe el producto en detalle..."></textarea>
+                    <span asp-validation-for="Descripcion" class="field-validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Precio" class="form-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">S/</span>
+                        <input asp-for="Precio" class="form-control" placeholder="0.00" type="number" step="0.01" min="0" />
+                    </div>
+                    <span asp-validation-for="Precio" class="field-validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="IdCategoria" class="form-label">Categoría</label>
+                    <input asp-for="IdCategoria" class="form-control" />
+                    <span asp-validation-for="IdCategoria" class="field-validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="IdPais" class="form-label">País de Origen</label>
+                    <input asp-for="IdPais" class="form-control" />
+                    <span asp-validation-for="IdPais" class="field-validation-error"></span>
+                </div>
+
+                <div class="btn-container">
+                    <button type="submit" class="btn btn-save" id="submitButton">
+                        <i class="bi bi-check-circle me-2"></i> Guardar Cambios
+                    </button>
+                    <a asp-action="ListaProductos" class="btn btn-back">
+                        <i class="bi bi-arrow-left me-2"></i> Volver al Listado
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Mostrar loading al enviar el formulario
+        document.getElementById('editForm').addEventListener('submit', function() {
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        });
+
+        // Si la página se recarga, ocultar el loading
+        window.addEventListener('load', function() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+        });
+    </script>
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

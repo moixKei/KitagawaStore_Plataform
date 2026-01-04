@@ -1,0 +1,665 @@
+﻿@model DSW_project.Models.Producto
+@{
+    ViewData["Title"] = "Crear Nuevo Producto - Kitagawa Store";
+    Layout = "_Layout";
+}
+
+<style>
+    .admin-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+    }
+
+    .admin-header {
+        background: linear-gradient(135deg, #3a0ca3 0%, #4361ee 100%);
+        color: white;
+        padding: 25px 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(58, 12, 163, 0.2);
+    }
+
+    .card {
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        border: none;
+        margin-bottom: 30px;
+        overflow: hidden;
+    }
+
+    .dark-mode .card {
+        background: #1e1e1e;
+        box-shadow: 0 10px 30px rgba(255, 255, 255, 0.05);
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #f8f9fc 0%, #e9ecef 100%);
+        border-bottom: 2px solid #e3e6f0;
+        font-weight: 700;
+        padding: 20px 25px;
+        font-size: 1.2rem;
+        color: #2d3748;
+    }
+
+    .dark-mode .card-header {
+        background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+        border-color: #333;
+        color: #e0e0e0;
+    }
+
+    .card-body {
+        padding: 30px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+    }
+
+    .dark-mode .form-label {
+        color: #e0e0e0;
+    }
+
+    .form-label i {
+        margin-right: 10px;
+        color: #4361ee;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 12px 15px;
+        border: 2px solid #e9ecef;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+    }
+
+    .dark-mode .form-control {
+        background-color: #2d2d2d;
+        border-color: #444;
+        color: #e0e0e0;
+    }
+
+    .form-control:focus {
+        border-color: #4361ee;
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .form-select {
+        border-radius: 10px;
+        padding: 12px 15px;
+        border: 2px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+
+    .dark-mode .form-select {
+        background-color: #2d2d2d;
+        border-color: #444;
+        color: #e0e0e0;
+    }
+
+    .form-select:focus {
+        border-color: #4361ee;
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+    }
+
+    .validation-summary {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #dc2626;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        border-left: 4px solid #dc2626;
+    }
+
+    .dark-mode .validation-summary {
+        background: linear-gradient(135deg, #2c0b0e 0%, #1a0507 100%);
+        color: #f87171;
+        border-left-color: #f87171;
+    }
+
+    .field-validation-error {
+        color: #dc2626;
+        font-size: 0.9rem;
+        display: block;
+        margin-top: 8px;
+        font-weight: 500;
+    }
+
+    .dark-mode .field-validation-error {
+        color: #f87171;
+    }
+
+    .btn-container {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
+        border: none;
+        border-radius: 10px;
+        color: white;
+        padding: 15px 25px;
+        font-weight: 600;
+        box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .btn-save:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.4);
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+        }
+
+    .btn-back {
+        background: transparent;
+        border: 2px solid #6c757d;
+        border-radius: 10px;
+        color: #6c757d;
+        padding: 13px 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .btn-back:hover {
+            background: #6c757d;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+        }
+
+    .form-section {
+        margin-bottom: 30px;
+        padding-bottom: 25px;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .dark-mode .form-section {
+        border-color: #333;
+    }
+
+    .form-section-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #3a0ca3;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .dark-mode .form-section-title {
+        color: #7a9eff;
+    }
+
+    .image-upload-container {
+        border: 2px dashed #d1d3e2;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        transition: all 0.3s ease;
+        background: #f8f9fc;
+        cursor: pointer;
+    }
+
+        .image-upload-container:hover {
+            border-color: #4361ee;
+            background: #edf2ff;
+        }
+
+    .dark-mode .image-upload-container {
+        border-color: #444;
+        background: #2d2d2d;
+    }
+
+        .dark-mode .image-upload-container:hover {
+            border-color: #7a9eff;
+            background: #1a1a2d;
+        }
+
+    .image-preview {
+        width: 200px;
+        height: 200px;
+        border-radius: 12px;
+        margin: 20px auto;
+        overflow: hidden;
+        background: #f8f9fc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #e9ecef;
+    }
+
+    .dark-mode .image-preview {
+        background: #2d2d2d;
+        border-color: #444;
+    }
+
+    .image-preview img {
+        max-width: 100%;
+        max-height: 100%;
+        display: none;
+        object-fit: cover;
+    }
+
+    .image-preview i {
+        font-size: 3rem;
+        color: #9ca3af;
+    }
+
+    .upload-icon {
+        font-size: 3rem;
+        color: #4361ee;
+        margin-bottom: 15px;
+    }
+
+    .upload-text {
+        color: #6c757d;
+        margin-bottom: 15px;
+    }
+
+    .upload-btn {
+        background: #4361ee;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+        .upload-btn:hover {
+            background: #3a0ca3;
+            transform: translateY(-2px);
+        }
+
+    .character-count {
+        font-size: 0.85rem;
+        color: #6c757d;
+        text-align: right;
+        margin-top: 5px;
+    }
+
+    .dark-mode .character-count {
+        color: #b7b9cc;
+    }
+
+    .form-text {
+        color: #6c757d;
+        font-size: 0.9rem;
+        margin-top: 5px;
+    }
+
+    .dark-mode .form-text {
+        color: #b7b9cc;
+    }
+
+    .required-field::after {
+        content: " *";
+        color: #dc2626;
+    }
+
+    .input-group-text {
+        background: #f8f9fc;
+        border: 2px solid #e9ecef;
+        border-right: none;
+        color: #6c757d;
+        font-weight: 500;
+    }
+
+    .dark-mode .input-group-text {
+        background: #2d2d2d;
+        border-color: #444;
+        color: #b7b9cc;
+    }
+
+    .input-group .form-control {
+        border-left: none;
+    }
+
+    .input-group:focus-within .input-group-text {
+        border-color: #4361ee;
+        background: #edf2ff;
+    }
+
+    .dark-mode .input-group:focus-within .input-group-text {
+        border-color: #7a9eff;
+        background: #1a1a2d;
+    }
+
+    @@media (max-width: 768px) {
+        .admin-container {
+            padding: 0 1rem;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .btn-container {
+            flex-direction: column;
+        }
+
+        .btn-save, .btn-back {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .image-preview {
+            width: 150px;
+            height: 150px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .admin-header {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .form-section-title {
+            font-size: 1.1rem;
+        }
+
+        .image-upload-container {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="admin-container">
+    <div class="admin-header">
+        <h1><i class="bi bi-plus-circle me-2"></i> Crear Nuevo Producto</h1>
+        <p class="mb-0">Agrega un nuevo producto al catálogo de Kitagawa Store</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <i class="bi bi-box-seam me-2"></i> Información del Producto
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" id="productForm" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+                <!-- Sección: Identificación -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <i class="bi bi-upc-scan"></i> Identificación del Producto
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-4">
+                                <label asp-for="IdProducto" class="form-label required-field">
+                                    <i class="bi bi-tag"></i> ID del Producto
+                                </label>
+                                <input asp-for="IdProducto" class="form-control"
+                                       placeholder="Ej: MANGA-001, FIG-001, COMIC-001"
+                                       pattern="[A-Za-z0-9-]+" title="Solo letras, números y guiones" />
+                                <span asp-validation-for="IdProducto" class="field-validation-error"></span>
+                                <div class="form-text">Usa un formato consistente: TIPO-NÚMERO (ej: MANGA-001)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección: Información Básica -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <i class="bi bi-textarea-t"></i> Información Básica
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="TituloProducto" class="form-label required-field">
+                            <i class="bi bi-card-heading"></i> Título del Producto
+                        </label>
+                        <input asp-for="TituloProducto" class="form-control"
+                               placeholder="Ej: Manga Naruto Vol. 1, Figura Goku SH Figuarts" />
+                        <span asp-validation-for="TituloProducto" class="field-validation-error"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Descripcion" class="form-label required-field">
+                            <i class="bi bi-card-text"></i> Descripción
+                        </label>
+                        <textarea asp-for="Descripcion" class="form-control" rows="5"
+                                  placeholder="Describe el producto en detalle. Incluye información sobre el autor, editorial, características especiales, etc."
+                                  maxlength="1000" oninput="updateCharacterCount(this, 'descripcion-count')"></textarea>
+                        <span asp-validation-for="Descripcion" class="field-validation-error"></span>
+                        <div class="character-count">
+                            <span id="descripcion-count">0</span>/1000 caracteres
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección: Precio y Categorización -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <i class="bi bi-currency-dollar"></i> Precio y Categorización
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-4">
+                                <label asp-for="Precio" class="form-label required-field">
+                                    <i class="bi bi-cash"></i> Precio (S/)
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">S/</span>
+                                    <input asp-for="Precio" class="form-control"
+                                           placeholder="0.00" type="number" step="0.01" min="0"
+                                           oninput="formatCurrency(this)" />
+                                </div>
+                                <span asp-validation-for="Precio" class="field-validation-error"></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-4">
+                                <label asp-for="IdCategoria" class="form-label required-field">
+                                    <i class="bi bi-grid"></i> Categoría
+                                </label>
+                                <select asp-for="IdCategoria" class="form-select" asp-items="ViewBag.Categorias">
+                                    <option value="">Seleccione una categoría</option>
+                                </select>
+                                <span asp-validation-for="IdCategoria" class="field-validation-error"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="mb-4">
+                                <label asp-for="IdPais" class="form-label">
+                                    <i class="bi bi-globe"></i> País de Origen
+                                </label>
+                                <select asp-for="IdPais" class="form-select" asp-items="ViewBag.Paises">
+                                    <option value="">Seleccione un país</option>
+                                </select>
+                                <span asp-validation-for="IdPais" class="field-validation-error"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección: Imágenes -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <i class="bi bi-image"></i> Imágenes del Producto
+                    </div>
+
+                    <div class="image-upload-container" onclick="document.getElementById('imageUpload').click()">
+                        <i class="bi bi-cloud-upload upload-icon"></i>
+                        <p class="upload-text">Haz clic o arrastra imágenes aquí para subirlas</p>
+                        <button type="button" class="upload-btn">
+                            <i class="bi bi-upload me-2"></i>Seleccionar Imágenes
+                        </button>
+                        <input type="file" id="imageUpload" name="imagenes" multiple
+                               accept="image/*" style="display: none;"
+                               onchange="handleImageUpload(this)" />
+                    </div>
+
+                    <div class="image-preview" id="imagePreview">
+                        <i class="bi bi-image"></i>
+                        <img id="previewImage" src="#" alt="Vista previa" />
+                    </div>
+
+                    <div class="form-text">
+                        Formatos aceptados: JPG, PNG, WEBP. Tamaño máximo: 5MB por imagen.
+                    </div>
+                </div>
+
+                <!-- Sección: Estado -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <i class="bi bi-gear"></i> Configuración del Producto
+                    </div>
+
+                    <div class="row">
+                        
+                        <div class="col-md-6">
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    <i class="bi bi-star"></i> Destacado
+                                </label>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="esDestacado" name="esDestacado" style="transform: scale(1.5);">
+                                    <label class="form-check-label" for="esDestacado">Marcar como producto destacado</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="btn-container">
+                    <button type="submit" class="btn-save">
+                        <i class="bi bi-check-circle"></i> Crear Producto
+                    </button>
+                    <a asp-action="ListaProductos" class="btn-back">
+                        <i class="bi bi-arrow-left"></i> Volver al Listado
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Contador de caracteres para descripción
+        function updateCharacterCount(textarea, countElementId) {
+            const count = textarea.value.length;
+            document.getElementById(countElementId).textContent = count;
+
+            // Cambiar color según el límite
+            const countElement = document.getElementById(countElementId);
+            if (count > 900) {
+                countElement.style.color = '#dc2626';
+            } else if (count > 700) {
+                countElement.style.color = '#f59e0b';
+            } else {
+                countElement.style.color = '';
+            }
+        }
+
+        // Formatear currency
+        function formatCurrency(input) {
+            // Puedes agregar lógica de formato aquí si es necesario
+            const value = parseFloat(input.value);
+            if (!isNaN(value)) {
+                input.value = value.toFixed(2);
+            }
+        }
+
+        // Manejar upload de imágenes
+        function handleImageUpload(input) {
+            const file = input.files[0];
+            if (file) {
+                // Validar tamaño
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('La imagen no debe exceder los 5MB');
+                    input.value = '';
+                    return;
+                }
+
+                // Validar tipo
+                const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+                if (!validTypes.includes(file.type)) {
+                    alert('Solo se permiten imágenes JPG, PNG o WEBP');
+                    input.value = '';
+                    return;
+                }
+
+                // Mostrar preview
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('previewImage');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    document.querySelector('#imagePreview i').style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Validación antes de enviar
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            let isValid = true;
+            const requiredFields = this.querySelectorAll('[required]');
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('is-invalid');
+
+                    // Scroll al primer campo inválido
+                    if (isValid === false) {
+                        field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        isValid = true; // Para evitar múltiples scrolls
+                    }
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+
+            if (!isValid) {
+                e.preventDefault();
+                alert('Por favor, complete todos los campos obligatorios marcados con *.');
+            }
+        });
+
+        // Inicializar contador de caracteres
+        document.addEventListener('DOMContentLoaded', function() {
+            const descTextarea = document.querySelector('textarea[name="Descripcion"]');
+            if (descTextarea) {
+                updateCharacterCount(descTextarea, 'descripcion-count');
+            }
+
+            // Ajustes para modo oscuro
+            if (document.body.classList.contains('dark-mode')) {
+                document.querySelectorAll('.form-text').forEach(el => {
+                    el.style.color = '#b7b9cc';
+                });
+            }
+        });
+    </script>
+}

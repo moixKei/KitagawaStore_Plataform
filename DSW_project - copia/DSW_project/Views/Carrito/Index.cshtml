@@ -1,0 +1,336 @@
+﻿@model List<CarritoItem>
+@{
+    ViewData["Title"] = "Mi Carrito de Compras - Kitagawa Store";
+}
+
+<div class="container mt-4">
+    <!-- Encabezado mejorado -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0"><i class="bi bi-cart3 me-2"></i> Mi Carrito</h2>
+        <a href="@Url.Action("TodosProductos", "Home")" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left me-1"></i> Continuar Comprando
+        </a>
+    </div>
+
+    <!-- Alertas y mensajes -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Carrito vacío -->
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center py-5">
+            <div class="empty-cart-icon mb-4">
+                <i class="bi bi-cart-x text-muted" style="font-size: 5rem;"></i>
+            </div>
+            <h4 class="text-muted">Tu carrito está vacío</h4>
+            <p class="text-muted mb-4">¡Descubre nuestros productos y llena tu carrito de aventuras!</p>
+            <a href="@Url.Action("TodosProductos", "Home")" class="btn btn-primary btn-lg">
+                <i class="bi bi-store me-2"></i> Explorar Productos
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <!-- Lista de productos -->
+            <div class="col-lg-8">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-bag me-2"></i> Productos en tu carrito (@Model.Count)</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            @foreach (var item in Model)
+                            {
+                                <div class="list-group-item p-3 carrito-item" data-producto-id="@item.IdProducto">
+                                    <div class="d-flex align-items-start">
+                                        <!-- Imagen del producto -->
+                                        <div class="flex-shrink-0 me-3">
+                                            <img src="@item.ImagenUrl" alt="@item.ProductoNombre"
+                                                 class="img-fluid rounded" style="width: 100px; height: 120px; object-fit: cover;">
+                                        </div>
+
+                                        <!-- Detalles del producto -->
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">@item.ProductoNombre</h6>
+                                            <p class="text-muted small mb-2">@item.IdProducto</p>
+
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <!-- Selector de cantidad -->
+                                                <div class="d-flex align-items-center">
+                                                    <button class="btn btn-outline-secondary btn-sm cantidad-btn"
+                                                            onclick="actualizarCantidad(@item.IdProducto, @item.Cantidad - 1)"
+                                                    @(item.Cantidad <= 1 ? "disabled" : "")>
+                                                        <i class="bi bi-dash"></i>
+                                                    </button>
+                                                    <input type="number" min="1" max="10" value="@item.Cantidad"
+                                                           class="form-control form-control-sm text-center mx-2 cantidad-input"
+                                                           style="width: 60px;"
+                                                           onchange="actualizarCantidad(@item.IdProducto, this.value)">
+                                                    <button class="btn btn-outline-secondary btn-sm cantidad-btn"
+                                                            onclick="actualizarCantidad(@item.IdProducto, @item.Cantidad + 1)"
+                                                    @(item.Cantidad >= 10 ? "disabled" : "")>
+                                                        <i class="bi bi-plus"></i>
+                                                    </button>
+                                                </div>
+
+                                                <!-- Precio y acciones -->
+                                                <div class="text-end">
+                                                    <div class="h6 mb-1 text-primary">S/. @item.PrecioUnitario.ToString("0.00")</div>
+                                                    <div class="text-muted small">Subtotal: S/. <span class="subtotal">@item.Subtotal.ToString("0.00")</span></div>
+                                                    <button class="btn btn-link text-danger btn-sm p-0 mt-1"
+                                                            onclick="eliminarProducto(@item.IdProducto)">
+                                                        <i class="bi bi-trash me-1"></i> Eliminar
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Información adicional -->
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h6 class="mb-3"><i class="bi bi-info-circle me-2"></i> Información importante</h6>
+                        <ul class="list-unstyled small">
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Envío gratis en compras mayores a S/. 50.00</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i> Los productos se reservan por 24 horas</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i> Política de devolución de 15 días</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumen del pedido -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm sticky-top" style="top: 100px;">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-receipt me-2"></i> Resumen del Pedido</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal (@Model.Count productos):</span>
+                            <strong>S/. <span id="subtotal-resumen">@Model.Sum(i => i.Subtotal).ToString("0.00")</span></strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Envío:</span>
+                            @{
+                                var subtotal = Model.Sum(i => i.Subtotal);
+                                var envioGratis = subtotal >= 50;
+                            }
+                            @if (envioGratis)
+                            {
+                                <span class="text-success fw-bold">¡GRATIS!</span>
+                            }
+                            else
+                            {
+                                <span>S/. 15.00</span>
+                            }
+                        </div>
+
+                        @if (!envioGratis)
+                        {
+                            <div class="alert alert-info py-2 small mb-3">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Faltan S/. @((50 - subtotal).ToString("0.00")) para envío gratis
+                            </div>
+                        }
+
+                        <hr>
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="h5 mb-0">Total:</span>
+                            <strong class="h5 text-primary mb-0">
+                                S/. <span id="total-resumen">@((subtotal + (envioGratis ? 0 : 15)).ToString("0.00"))</span>
+                            </strong>
+                        </div>
+
+                        <a href="@Url.Action("Crear", "Pedidos")" class="btn btn-success btn-lg w-100 mb-3">
+                            <i class="bi bi-lock-fill me-2"></i> Proceder al Pago
+                        </a>
+
+                        <div class="d-grid gap-2">
+                            <button onclick="vaciarCarrito()" class="btn btn-outline-danger btn-sm">
+                                <i class="bi bi-trash me-1"></i> Vaciar Carrito
+                            </button>
+                        </div>
+
+                        <div class="mt-3 pt-3 border-top">
+                            <p class="small text-muted mb-2">Métodos de pago aceptados:</p>
+                            <div class="d-flex">
+                                <img src="~/images/visa.png" alt="Visa" class="me-2" height="24">
+                                <img src="~/images/mastercard.png" alt="Mastercard" class="me-2" height="24">
+                                <img src="~/images/paypal.png" alt="PayPal" class="me-2" height="24">
+                                <img src="~/images/yape.png" alt="Yape" height="24">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+    <style>
+        .empty-cart-icon {
+            opacity: 0.5;
+        }
+
+        .carrito-item {
+            transition: background-color 0.2s ease;
+        }
+
+            .carrito-item:hover {
+                background-color: #f8f9fa;
+            }
+
+        .cantidad-btn {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cantidad-input {
+            -moz-appearance: textfield;
+        }
+
+            .cantidad-input::-webkit-outer-spin-button,
+            .cantidad-input::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+
+        .sticky-top {
+            z-index: 10;
+        }
+    </style>
+
+@section Scripts {
+    <script>
+        // Funciones AJAX mejoradas para manejar el carrito
+        async function actualizarCantidad(productoId, cantidad) {
+            // Validar cantidad
+            if (cantidad < 1) cantidad = 1;
+            if (cantidad > 10) cantidad = 10;
+
+            try {
+                const response = await fetch('@Url.Action("ActualizarCantidad", "Carrito")', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ idProducto: productoId, cantidad: cantidad })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    // Recargar la página para ver los cambios
+                    location.reload();
+                } else {
+                    showToast('Error', result.message, 'danger');
+                }
+            } catch (error) {
+                showToast('Error', 'Error al actualizar la cantidad', 'danger');
+            }
+        }
+
+        async function eliminarProducto(productoId) {
+            if (!confirm('¿Estás seguro de eliminar este producto del carrito?')) return;
+
+            try {
+                const response = await fetch('@Url.Action("Eliminar", "Carrito")', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ idProducto: productoId })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    // Mostrar mensaje de éxito y recargar
+                    showToast('Éxito', 'Producto eliminado del carrito', 'success');
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    showToast('Error', result.message, 'danger');
+                }
+            } catch (error) {
+                showToast('Error', 'Error al eliminar producto', 'danger');
+            }
+        }
+
+        async function vaciarCarrito() {
+            if (!confirm('¿Estás seguro de vaciar todo el carrito? Esta acción no se puede deshacer.')) return;
+
+            try {
+                const response = await fetch('@Url.Action("Vaciar", "Carrito")', {
+                    method: 'POST'
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showToast('Éxito', 'Carrito vaciado correctamente', 'success');
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    showToast('Error', result.message, 'danger');
+                }
+            } catch (error) {
+                showToast('Error', 'Error al vaciar carrito', 'danger');
+            }
+        }
+
+        // Función para mostrar notificaciones toast
+        function showToast(title, message, type = 'info') {
+            // Crear elemento toast si no existe
+            if (!document.getElementById('toastContainer')) {
+                const toastContainer = document.createElement('div');
+                toastContainer.id = 'toastContainer';
+                toastContainer.className = 'toast-container position-fixed top-0 end-0 p-3';
+                toastContainer.style.zIndex = '1060';
+                document.body.appendChild(toastContainer);
+            }
+
+            const toastId = 'toast-' + Date.now();
+            const toastHtml = `
+                <div id="${toastId}" class="toast align-items-center text-white bg-${type} border-0" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <strong>${title}</strong><br>${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('toastContainer').insertAdjacentHTML('beforeend', toastHtml);
+            const toastElement = document.getElementById(toastId);
+            const toast = new bootstrap.Toast(toastElement);
+            toast.show();
+
+            // Eliminar el toast del DOM después de ocultarse
+            toastElement.addEventListener('hidden.bs.toast', function () {
+                toastElement.remove();
+            });
+        }
+    </script>
+}

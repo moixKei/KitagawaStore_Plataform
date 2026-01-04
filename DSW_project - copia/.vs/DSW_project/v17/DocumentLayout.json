@@ -1,0 +1,865 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\home\\todosproductos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\home\\todosproductos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\carrito\\carritoitem.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\carrito\\carritoitem.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\carrito\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\carrito\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\models\\agregaralcarritorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\models\\agregaralcarritorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\controllers\\carritocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\controllers\\carritocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\shared\\_carritodropdown.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\shared\\_carritodropdown.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\kitagawa\\listaproductos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\kitagawa\\listaproductos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\shared\\_carritoparcial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\shared\\_carritoparcial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\models\\carritoitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\models\\carritoitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\kitagawa\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\kitagawa\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\home\\librosproductos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\home\\librosproductos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\home\\mangasproductos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\home\\mangasproductos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\home\\figurasproductos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\home\\figurasproductos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\home\\comicsproductos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\home\\comicsproductos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\controllers\\pedidoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\controllers\\pedidoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\usuario\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\usuario\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\home\\compra.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\home\\compra.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\home\\faq.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\home\\faq.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\home\\nosotros.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\home\\nosotros.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\wwwroot\\lib\\jquery\\dist\\jquery.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\wwwroot\\lib\\jquery\\dist\\jquery.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\controllers\\kitagawacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\controllers\\kitagawacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\pedidos\\crear.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\pedidos\\crear.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\pedidos\\confirmacion.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\pedidos\\confirmacion.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\pedidos\\admin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\pedidos\\admin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\pedidos\\mispedidos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\pedidos\\mispedidos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\pedidos\\detalles.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\pedidos\\detalles.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\controllers\\usuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\controllers\\usuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\usuario\\detalle.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\usuario\\detalle.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\usuario\\listausuarios.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\usuario\\listausuarios.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\home\\contacto.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\home\\contacto.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\kitagawa\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\kitagawa\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\kitagawa\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\kitagawa\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\kitagawa\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\kitagawa\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\kitagawa\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\kitagawa\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\views\\usuario\\registro.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\views\\usuario\\registro.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\models\\crearpedidorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\models\\crearpedidorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\models\\detallepedido.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\models\\detallepedido.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\models\\producto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\models\\producto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\models\\loginrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\models\\loginrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\models\\registrorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\models\\registrorequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\models\\usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\models\\usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\models\\categoria.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\models\\categoria.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|c:\\users\\xiomara\\onedrive - cibertec\\dsw1\\dsw_project\\dsw_project\\models\\pais.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AD4250D-80A5-4617-882A-76AC53CC46DE}|DSW_project\\DSW_project.csproj|solutionrelative:dsw_project\\models\\pais.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 261,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CarritoItem.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Carrito\\CarritoItem.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Carrito\\CarritoItem.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Carrito\\CarritoItem.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Carrito\\CarritoItem.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADQAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-24T01:06:53.211Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "TodosProductos.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\TodosProductos.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Home\\TodosProductos.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\TodosProductos.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Home\\TodosProductos.cshtml",
+              "ViewState": "AgIAAPwCAAAAAAAAAAAIwBMDAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-17T21:25:06.163Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Carrito\\Index.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Carrito\\Index.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Carrito\\Index.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Carrito\\Index.cshtml",
+              "ViewState": "AgIAAPIAAAAAAAAAAAAqwA8BAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-24T00:56:42.816Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AgregarAlCarritoRequest.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\AgregarAlCarritoRequest.cs",
+              "RelativeDocumentMoniker": "DSW_project\\Models\\AgregarAlCarritoRequest.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\AgregarAlCarritoRequest.cs",
+              "RelativeToolTip": "DSW_project\\Models\\AgregarAlCarritoRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-24T00:22:04.659Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CarritoController.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Controllers\\CarritoController.cs",
+              "RelativeDocumentMoniker": "DSW_project\\Controllers\\CarritoController.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Controllers\\CarritoController.cs",
+              "RelativeToolTip": "DSW_project\\Controllers\\CarritoController.cs",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAowF4AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-24T00:45:53.29Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAANsBAAAAAAAAAAAAAOACAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-10T21:24:13.455Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_CarritoDropdown.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Shared\\_CarritoDropdown.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Shared\\_CarritoDropdown.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Shared\\_CarritoDropdown.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Shared\\_CarritoDropdown.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-26T15:57:53.673Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ListaProductos.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Kitagawa\\ListaProductos.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Kitagawa\\ListaProductos.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Kitagawa\\ListaProductos.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Kitagawa\\ListaProductos.cshtml",
+              "ViewState": "AgIAAAICAAAAAAAAAAAAAHICAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-15T02:49:50.379Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "_CarritoParcial.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Shared\\_CarritoParcial.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Shared\\_CarritoParcial.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Shared\\_CarritoParcial.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Shared\\_CarritoParcial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-26T15:46:11.893Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CarritoItem.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\CarritoItem.cs",
+              "RelativeDocumentMoniker": "DSW_project\\Models\\CarritoItem.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\CarritoItem.cs",
+              "RelativeToolTip": "DSW_project\\Models\\CarritoItem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-24T00:28:05.941Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "DSW_project\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "DSW_project\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-10T21:16:25.22Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Kitagawa\\Index.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Kitagawa\\Index.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Kitagawa\\Index.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Kitagawa\\Index.cshtml",
+              "ViewState": "AgIAAEsBAAAAAAAAAAAAAH8BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-23T00:39:05.997Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "LibrosProductos.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\LibrosProductos.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Home\\LibrosProductos.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\LibrosProductos.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Home\\LibrosProductos.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAN4DAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-18T21:35:00.072Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "MangasProductos.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\MangasProductos.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Home\\MangasProductos.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\MangasProductos.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Home\\MangasProductos.cshtml",
+              "ViewState": "AgIAAMUDAAAAAAAAAAAIwPMDAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-18T05:06:59.237Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "FigurasProductos.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\FigurasProductos.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Home\\FigurasProductos.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\FigurasProductos.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Home\\FigurasProductos.cshtml",
+              "ViewState": "AgIAAPkBAAAAAAAAAAAAAAkCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-18T21:35:41.513Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ComicsProductos.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\ComicsProductos.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Home\\ComicsProductos.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\ComicsProductos.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Home\\ComicsProductos.cshtml",
+              "ViewState": "AgIAAMUDAAAAAAAAAAAIwN4DAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-18T21:31:17.22Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAMABAAAAAAAAAAAAANQBAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-10T21:15:56.972Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Compra.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\Compra.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Home\\Compra.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\Compra.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Home\\Compra.cshtml",
+              "ViewState": "AgIAAIUCAAAAAAAAAAAAAKMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-10T22:34:42.125Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Program.cs",
+              "RelativeDocumentMoniker": "DSW_project\\Program.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Program.cs",
+              "RelativeToolTip": "DSW_project\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-15T23:24:02.963Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "PedidosController.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Controllers\\PedidosController.cs",
+              "RelativeDocumentMoniker": "DSW_project\\Controllers\\PedidosController.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Controllers\\PedidosController.cs",
+              "RelativeToolTip": "DSW_project\\Controllers\\PedidosController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPMAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-24T00:47:55.037Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Usuario\\Login.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Usuario\\Login.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Usuario\\Login.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Usuario\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-22T00:35:43.068Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "FAQ.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\FAQ.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Home\\FAQ.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\FAQ.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Home\\FAQ.cshtml",
+              "ViewState": "AgIAAJgAAAAAAAAAAAAQwL0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-10T22:50:49.473Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Nosotros.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\Nosotros.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Home\\Nosotros.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\Nosotros.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Home\\Nosotros.cshtml",
+              "ViewState": "AgIAAL8AAAAAAAAAAAAQwOcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-10T21:17:42.41Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-25T00:27:21.314Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "site.js",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\wwwroot\\js\\site.js",
+              "RelativeDocumentMoniker": "DSW_project\\wwwroot\\js\\site.js",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\wwwroot\\js\\site.js",
+              "RelativeToolTip": "DSW_project\\wwwroot\\js\\site.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-08-25T00:31:20.535Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\appsettings.json",
+              "RelativeDocumentMoniker": "DSW_project\\appsettings.json",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\appsettings.json",
+              "RelativeToolTip": "DSW_project\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-08-15T23:22:09.056Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Shared\\Error.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Shared\\Error.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-25T00:27:24.18Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "jquery.js",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+              "RelativeDocumentMoniker": "DSW_project\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+              "RelativeToolTip": "DSW_project\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+              "ViewState": "AgIAAGwDAAAAAAAAAAApwIIDAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-08-25T00:32:10.095Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "KitagawaController.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Controllers\\KitagawaController.cs",
+              "RelativeDocumentMoniker": "DSW_project\\Controllers\\KitagawaController.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Controllers\\KitagawaController.cs",
+              "RelativeToolTip": "DSW_project\\Controllers\\KitagawaController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-15T02:38:31.998Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Crear.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Pedidos\\Crear.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Pedidos\\Crear.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Pedidos\\Crear.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Pedidos\\Crear.cshtml",
+              "ViewState": "AgIAAIQBAAAAAAAAAAAqwJoBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-24T01:11:31.097Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Confirmacion.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Pedidos\\Confirmacion.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Pedidos\\Confirmacion.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Pedidos\\Confirmacion.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Pedidos\\Confirmacion.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-24T23:26:43.071Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Admin.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Pedidos\\Admin.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Pedidos\\Admin.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Pedidos\\Admin.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Pedidos\\Admin.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-24T23:25:54.247Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "MisPedidos.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Pedidos\\MisPedidos.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Pedidos\\MisPedidos.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Pedidos\\MisPedidos.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Pedidos\\MisPedidos.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-24T23:23:42.912Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Detalles.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Pedidos\\Detalles.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Pedidos\\Detalles.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Pedidos\\Detalles.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Pedidos\\Detalles.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-24T23:25:00.401Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "UsuarioController.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Controllers\\UsuarioController.cs",
+              "RelativeDocumentMoniker": "DSW_project\\Controllers\\UsuarioController.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Controllers\\UsuarioController.cs",
+              "RelativeToolTip": "DSW_project\\Controllers\\UsuarioController.cs",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAAwK8AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T20:04:22.465Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Detalle.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Usuario\\Detalle.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Usuario\\Detalle.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Usuario\\Detalle.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Usuario\\Detalle.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-23T00:54:02.131Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "ListaUsuarios.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Usuario\\ListaUsuarios.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Usuario\\ListaUsuarios.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Usuario\\ListaUsuarios.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Usuario\\ListaUsuarios.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-21T20:56:53.801Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Contacto.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\Contacto.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Home\\Contacto.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\Contacto.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Home\\Contacto.cshtml",
+              "ViewState": "AgIAAJcAAAAAAAAAAAAAAJ0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-10T22:56:29.246Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Home\\Privacy.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Home\\Privacy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-10T21:17:12.207Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Kitagawa\\Edit.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Kitagawa\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Kitagawa\\Edit.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Kitagawa\\Edit.cshtml",
+              "ViewState": "AgIAAOgAAAAAAAAAAAAAAPMAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-20T15:18:24.766Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Kitagawa\\Delete.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Kitagawa\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Kitagawa\\Delete.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Kitagawa\\Delete.cshtml",
+              "ViewState": "AgIAAAMCAAAAAAAAAAAYwBsCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-20T16:31:46.282Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Kitagawa\\Details.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Kitagawa\\Details.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Kitagawa\\Details.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Kitagawa\\Details.cshtml",
+              "ViewState": "AgIAALsBAAAAAAAAAAAYwNUBAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-23T00:52:24.953Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Kitagawa\\Create.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Kitagawa\\Create.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Kitagawa\\Create.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Kitagawa\\Create.cshtml",
+              "ViewState": "AgIAAGMBAAAAAAAAAAAYwNQBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-18T22:39:23.187Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Registro.cshtml",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Usuario\\Registro.cshtml",
+              "RelativeDocumentMoniker": "DSW_project\\Views\\Usuario\\Registro.cshtml",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Views\\Usuario\\Registro.cshtml",
+              "RelativeToolTip": "DSW_project\\Views\\Usuario\\Registro.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-22T00:33:03.6Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "CrearPedidoRequest.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\CrearPedidoRequest.cs",
+              "RelativeDocumentMoniker": "DSW_project\\Models\\CrearPedidoRequest.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\CrearPedidoRequest.cs",
+              "RelativeToolTip": "DSW_project\\Models\\CrearPedidoRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-24T00:40:24.674Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "DetallePedido.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\DetallePedido.cs",
+              "RelativeDocumentMoniker": "DSW_project\\Models\\DetallePedido.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\DetallePedido.cs",
+              "RelativeToolTip": "DSW_project\\Models\\DetallePedido.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-24T00:40:40.663Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Producto.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\Producto.cs",
+              "RelativeDocumentMoniker": "DSW_project\\Models\\Producto.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\Producto.cs",
+              "RelativeToolTip": "DSW_project\\Models\\Producto.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwBkAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-15T02:35:19.442Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "LoginRequest.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\LoginRequest.cs",
+              "RelativeDocumentMoniker": "DSW_project\\Models\\LoginRequest.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\LoginRequest.cs",
+              "RelativeToolTip": "DSW_project\\Models\\LoginRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T20:03:25.707Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "RegistroRequest.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\RegistroRequest.cs",
+              "RelativeDocumentMoniker": "DSW_project\\Models\\RegistroRequest.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\RegistroRequest.cs",
+              "RelativeToolTip": "DSW_project\\Models\\RegistroRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T20:00:35.492Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "Usuario.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\Usuario.cs",
+              "RelativeDocumentMoniker": "DSW_project\\Models\\Usuario.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\Usuario.cs",
+              "RelativeToolTip": "DSW_project\\Models\\Usuario.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T19:52:57.231Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "Pais.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\Pais.cs",
+              "RelativeDocumentMoniker": "DSW_project\\Models\\Pais.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\Pais.cs",
+              "RelativeToolTip": "DSW_project\\Models\\Pais.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-15T02:35:49.02Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "Categoria.cs",
+              "DocumentMoniker": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\Categoria.cs",
+              "RelativeDocumentMoniker": "DSW_project\\Models\\Categoria.cs",
+              "ToolTip": "C:\\Users\\XIOMARA\\OneDrive - CIBERTEC\\DSW1\\DSW_project\\DSW_project\\Models\\Categoria.cs",
+              "RelativeToolTip": "DSW_project\\Models\\Categoria.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAABYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-15T02:35:40.837Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+﻿@model List<DSW_project.Models.CarritoItem>
+
+@if (Model == null || !Model.Any())
+{
+    <li class="dropdown-item small text-muted">El carrito está vacío</li>
+}
+else
+{
+    <li class="dropdown-header">TU CARRITO</li>
+    @foreach (var item in Model.Take(3))
+    {
+        <li class="dropdown-item">
+            <div class="d-flex align-items-center">
+                <img src="@item.ImagenUrl" width="40" height="40" class="rounded me-2"
+                     alt="@item.ProductoNombre" onerror="this.src='/images/placeholder-product.png'">
+                <div class="flex-grow-1">
+                    <div class="fw-bold">@item.ProductoNombre</div>
+                    <small class="text-muted">@item.Cantidad x S/. @item.PrecioUnitario.ToString("F2")</small>
+                </div>
+                <span class="badge bg-primary rounded-pill">S/. @item.Subtotal.ToString("F2")</span>
+            </div>
+        </li>
+    }
+
+    @if (Model.Count > 3)
+    {
+        <li class="dropdown-item small text-muted">+ @(Model.Count - 3) más productos...</li>
+    }
+
+    <li><hr class="dropdown-divider"></li>
+    <li class="dropdown-item">
+        <div class="d-flex justify-content-between fw-bold">
+            <span>Total:</span>
+            <span>S/. @Model.Sum(item => item.Subtotal).ToString("F2")</span>
+        </div>
+    </li>
+    <li class="dropdown-item text-center">
+        <a href="@Url.Action("Index", "Carrito")" class="btn btn-primary btn-sm w-100">
+            Ver carrito completo
+        </a>
+    </li>
+}

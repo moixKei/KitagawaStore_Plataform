@@ -1,0 +1,884 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Kitagawa Store</title>
+    <meta name="description" content="Tienda especializada en manga, cómics y cultura pop. Encuentra los mejores títulos y coleccionables.">
+    <meta name="keywords" content="manga, cómics, anime, cultura pop, tienda, coleccionables">
+    <meta name="author" content="Kitagawa Store">
+
+    <!-- Preconexión y precarga de recursos -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="~/images/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="~/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="~/images/favicon/favicon-16x16.png">
+    <link rel="manifest" href="~/images/favicon/site.webmanifest">
+
+    <!-- Hojas de estilo -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/DSW_project.styles.css" asp-append-version="true">
+
+    <style>
+        :root {
+            --bs-body-font-family: 'Roboto', sans-serif;
+            --bs-heading-font-family: 'Montserrat', sans-serif;
+            --primary-color: #6c3483;
+            --secondary-color: #8e44ad;
+            --accent-color: #9b59b6;
+            --light-primary: #f3e5f5;
+            --dark-primary: #4a235a;
+            --dark-bg: #121212;
+            --dark-card: #1e1e1e;
+            --dark-nav: #1a1a1a;
+            --dark-text: #e0e0e0;
+            --dark-border: #333;
+            --light-bg: #f8f9fa;
+            --light-card: #ffffff;
+            --light-text: #212529;
+            --light-border: #dee2e6;
+            --transition-time: 0.3s;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.15);
+            --shadow-dark: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-dark-hover: 0 8px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: var(--bs-body-font-family);
+            background-color: var(--light-bg);
+            color: var(--light-text);
+            opacity: 0;
+            animation: fadeIn 0.5s ease-in forwards;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: background-color var(--transition-time) ease, color var(--transition-time) ease;
+        }
+
+        h1, h2, h3, h4, h5, h6, .navbar-brand {
+            font-family: var(--bs-heading-font-family);
+            font-weight: 700;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color) !important;
+            transition: all var(--transition-time) ease;
+        }
+
+        /* Modo oscuro completo */
+        body.dark-mode {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+        }
+
+            body.dark-mode .navbar {
+                background-color: var(--dark-nav) !important;
+                border-bottom-color: var(--dark-border) !important;
+                box-shadow: var(--shadow-dark);
+            }
+
+            body.dark-mode .dropdown-menu {
+                background-color: var(--dark-card);
+                border-color: var(--dark-border);
+                box-shadow: var(--shadow-dark);
+            }
+
+            body.dark-mode .dropdown-item {
+                color: var(--dark-text);
+            }
+
+                body.dark-mode .dropdown-item:hover {
+                    background-color: rgba(108, 52, 131, 0.2);
+                }
+
+            body.dark-mode .dropdown-header {
+                color: var(--accent-color);
+            }
+
+            body.dark-mode .nav-link {
+                color: var(--dark-text) !important;
+            }
+
+                body.dark-mode .nav-link::after {
+                    background-color: var(--accent-color);
+                }
+
+            body.dark-mode .btn-outline-secondary {
+                color: var(--dark-text);
+                border-color: var(--dark-border);
+            }
+
+                body.dark-mode .btn-outline-secondary:hover {
+                    background-color: var(--dark-border);
+                    color: var(--dark-text);
+                }
+
+            body.dark-mode footer {
+                background-color: var(--dark-nav);
+                color: var(--dark-text);
+                border-top-color: var(--dark-border) !important;
+            }
+
+            body.dark-mode .border-top {
+                border-top-color: var(--dark-border) !important;
+            }
+
+            body.dark-mode .text-muted {
+                color: #aaa !important;
+            }
+
+        /* Transiciones suaves */
+        * {
+            transition: background-color var(--transition-time) ease, color var(--transition-time) ease, border-color var(--transition-time) ease, box-shadow var(--transition-time) ease, transform var(--transition-time) ease;
+        }
+
+        /* Animaciones */
+        @@keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @@keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Estilos para los dropdowns */
+        .dropdown-menu {
+            min-width: 250px;
+            box-shadow: var(--shadow);
+            border: none;
+            margin-top: 0.3rem;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all var(--transition-time) ease;
+        }
+
+        .dropdown-header {
+            font-family: var(--bs-heading-font-family);
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            padding: 0.75rem 1.25rem 0.25rem;
+        }
+
+        .dropdown-item {
+            padding: 0.75rem 1.25rem;
+            transition: all var(--transition-time) ease;
+            border-radius: 8px;
+            margin: 0.15rem 0.5rem;
+            width: auto;
+        }
+
+            .dropdown-item:hover {
+                background-color: rgba(108, 52, 131, 0.1);
+                padding-left: 1.5rem;
+            }
+
+        /* Navbar */
+        .navbar {
+            box-shadow: var(--shadow);
+            transition: all var(--transition-time) ease;
+        }
+
+        .nav-link {
+            position: relative;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            transition: all var(--transition-time) ease;
+        }
+
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                width: 0;
+                height: 2px;
+                background-color: var(--primary-color);
+                transition: all var(--transition-time) ease;
+                transform: translateX(-50%);
+            }
+
+            .nav-link:hover::after {
+                width: 70%;
+            }
+
+        /* WhatsApp flotante */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-time) ease;
+            animation: pulse 2s infinite;
+        }
+
+            .whatsapp-float:hover {
+                transform: scale(1.1);
+                box-shadow: var(--shadow-hover);
+                animation: none;
+            }
+
+        /* Botones y controles */
+        .btn-outline-secondary {
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            transition: all var(--transition-time) ease;
+        }
+
+            .btn-outline-secondary:hover {
+                transform: scale(1.1);
+            }
+
+        #toggle-theme {
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            transition: all var(--transition-time) ease;
+        }
+
+            #toggle-theme:hover {
+                transform: scale(1.1);
+            }
+
+        /* Footer */
+        footer {
+            background-color: var(--light-card);
+            margin-top: auto;
+            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(108, 52, 131, 0.1);
+            color: var(--primary-color);
+            transition: all var(--transition-time) ease;
+        }
+
+            .social-icons a:hover {
+                background-color: var(--primary-color);
+                color: white;
+                transform: translateY(-2px);
+            }
+
+        /* Barra de anuncios */
+        .announcement-bar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .announcement-bar::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+                opacity: 0.1;
+            }
+
+        /* Badge para carrito */
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .navbar-collapse {
+                padding-top: 1rem;
+            }
+
+            .dropdown-menu {
+                margin-left: 0.5rem;
+                margin-right: 0.5rem;
+                border-radius: 8px;
+            }
+
+            .nav-link::after {
+                display: none;
+            }
+
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 30px;
+                right: 30px;
+                font-size: 24px;
+            }
+
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Utilidades */
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .bg-primary {
+            background-color: var(--primary-color) !important;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+            .btn-primary:hover {
+                background-color: var(--dark-primary);
+                border-color: var(--dark-primary);
+            }
+    </style>
+</head>
+<body>
+    <!-- Barra de anuncios -->
+    <div class="announcement-bar text-center">
+        <div class="container">
+            <span class="d-inline-block me-3">🚀 Envío gratis en pedidos superiores a S/50.00</span>
+            <span class="d-inline-block">📦 Entrega en 24-48h</span>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="fw-bold">KITAGAWA</span>
+                    <span class="fs-6 text-muted ms-2 d-none d-md-block">STORE</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house-door me-1"></i> Inicio
+                            </a>
+                        </li>
+
+                        <!-- Dropdown 1: Productos -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="productsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-collection me-1"></i> Productos
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="productsDropdown">
+                                <li><h6 class="dropdown-header">CATEGORÍAS</h6></li>
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="MangasProductos">
+                                        <i class="bi bi-journal me-2"></i> Mangas
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="ComicsProductos">
+                                        <i class="bi bi-book me-2"></i> Comics
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="LibrosProductos">
+                                        <i class="bi bi-file-text me-2"></i> Novelas gráficas
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="FigurasProductos">
+                                        <i class="bi bi-star me-2"></i> Figuras de acción
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="TodosProductos">
+                                        <i class="bi bi-grid me-2"></i> Todos los productos
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- Dropdown 2: Servicios -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-gear me-1"></i> Servicios
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                                <li><h6 class="dropdown-header">NUESTROS SERVICIOS</h6></li>
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="Compra">
+                                        <i class="bi bi-truck me-2"></i> Envío y Pago
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="FAQ">
+                                        <i class="bi bi-question-circle me-2"></i> Preguntas frecuentes
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <i class="bi bi-arrow-left-right me-2"></i> Devoluciones
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- Dropdown 3: Sobre Nosotros -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-info-circle me-1"></i> Sobre Nosotros
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+                                <li><h6 class="dropdown-header">INFORMACIÓN</h6></li>
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="Nosotros">
+                                        <i class="bi bi-shop me-2"></i> Nuestra tienda
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="Contacto">
+                                        <i class="bi bi-headset me-2"></i> Contáctenos
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="Privacy">
+                                        <i class="bi bi-shield-lock me-2"></i> Privacidad
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center">
+                        <!-- Carrito -->
+                        <div class="dropdown me-3 position-relative">
+                            <a href="#" class="btn btn-outline-secondary position-relative" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-cart3"></i>
+                                <span class="cart-badge" id="cart-badge-count" style="display: none;">0</span>
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="cartDropdown" id="carrito-items">
+                                <li class="dropdown-item small text-muted">Cargando carrito...</li>
+                            </ul>
+                        </div>
+
+                        <!-- Cuenta -->
+                        <div class="dropdown me-3">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Usuario" asp-action="Registro">
+                                        <i class="bi bi-person-plus me-2"></i> Registrarse
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Usuario" asp-action="Login">
+                                        <i class="bi bi-box-arrow-in-right me-2"></i> Iniciar Sesión
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Toggle de tema -->
+                        <button id="toggle-theme" class="btn btn-outline-secondary" aria-label="Cambiar modo claro/oscuro">
+                            <i class="bi bi-moon-fill"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <!-- WhatsApp flotante -->
+    <a href="https://wa.me/51986670995" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="border-top">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Kitagawa Store</h5>
+                    <p>Tu tienda especializada en manga, cómics y cultura pop.</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-decoration-none me-2" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-decoration-none me-2" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-decoration-none" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">Enlaces</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a class="text-decoration-none" asp-area="" asp-controller="Home" asp-action="Index">Inicio</a></li>
+                        <li class="mb-2"><a class="text-decoration-none" asp-area="" asp-controller="Home" asp-action="TodosProductos">Productos</a></li>
+                        <li class="mb-2"><a class="text-decoration-none" asp-area="" asp-controller="Home" asp-action="Nosotros">Nosotros</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">Legal</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a class="text-decoration-none" asp-area="" asp-controller="Home" asp-action="Privacy">Política de Privacidad</a></li>
+                        <li class="mb-2"><a class="text-decoration-none" href="#">Términos y condiciones</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">Contacto</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-geo-alt-fill me-2"></i> Av. Manga 123, Lima</li>
+                        <li class="mb-2"><i class="bi bi-telephone-fill me-2"></i> +51 986 670 995</li>
+                        <li class="mb-2"><i class="bi bi-envelope-fill me-2"></i> mk01.kitagawa.store@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                &copy; 2025 Kitagawa Store. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+            crossorigin="anonymous"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+                // Función para actualizar el carrito
+        async function actualizarCarrito() {
+            try {
+                // Cargar items del carrito
+                const response = await fetch('/Carrito/Index', {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                });
+
+                if (!response.ok) throw new Error('Error al cargar carrito');
+
+                const html = await response.text();
+                document.getElementById('carrito-items').innerHTML = html;
+
+                // Cargar contador
+                const contadorResponse = await fetch('/Carrito/Contador');
+                if (!contadorResponse.ok) throw new Error('Error al cargar contador');
+
+                const data = await contadorResponse.json();
+                const badge = document.getElementById('cart-badge-count');
+
+                if (badge) {
+                    badge.textContent = data.count;
+                    badge.style.display = data.count > 0 ? 'flex' : 'none';
+                }
+
+            } catch (error) {
+                console.error('Error al actualizar carrito:', error);
+                document.getElementById('carrito-items').innerHTML =
+                    '<li class="dropdown-item small text-muted">Error al cargar carrito</li>';
+            }
+        }
+
+        // Función para agregar al carrito
+        async function agregarAlCarrito(idProducto, cantidad = 1) {
+            try {
+                // Obtener el token anti-CSRF
+                const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+
+                if (!token) {
+                    alert('Error de seguridad. Por favor, recargue la página.');
+                    return;
+                }
+
+                const response = await fetch('/Carrito/Agregar', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': token,
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: JSON.stringify({
+                        IdProducto: idProducto,
+                        Cantidad: cantidad
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Mostrar notificación bonita
+                    mostrarNotificacion('✅ Producto agregado al carrito');
+                    await actualizarCarrito();
+                } else {
+                    if (data.message.includes('sesión')) {
+                        window.location.href = '/Usuario/Login?returnUrl=' + encodeURIComponent(window.location.pathname);
+                    } else {
+                        mostrarNotificacion('❌ ' + data.message, 'error');
+                    }
+                }
+
+            } catch (error) {
+                console.error('Error al agregar al carrito:', error);
+                mostrarNotificacion('❌ Error de conexión', 'error');
+            }
+        }
+
+        // Función para mostrar notificaciones
+        function mostrarNotificacion(mensaje, tipo = 'success') {
+            // Crear elemento de notificación
+            const notificacion = document.createElement('div');
+            notificacion.className = `alert alert-${tipo === 'success' ? 'success' : 'danger'} position-fixed`;
+            notificacion.style.cssText = `
+                top: 100px;
+                right: 20px;
+                z-index: 1050;
+                min-width: 300px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                border: none;
+                border-radius: 8px;
+            `;
+            notificacion.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <span class="me-2">${mensaje}</span>
+                </div>
+            `;
+
+            document.body.appendChild(notificacion);
+
+            // Remover después de 3 segundos
+            setTimeout(() => {
+                notificacion.remove();
+            }, 3000);
+        }
+
+        // Evento para botones de "Agregar al carrito"
+        document.addEventListener('click', function(e) {
+            const agregarBtn = e.target.closest('.agregar-carrito-btn');
+            if (agregarBtn) {
+                e.preventDefault();
+                const idProducto = agregarBtn.dataset.id;
+                const cantidad = agregarBtn.dataset.cantidad || 1;
+                agregarAlCarrito(parseInt(idProducto), parseInt(cantidad));
+            }
+        });
+
+        // Ejecutar cuando cargue la página
+        document.addEventListener('DOMContentLoaded', function() {
+            actualizarCarrito();
+
+            // Configurar el dropdown del carrito para que se actualice al abrir
+            const carritoDropdown = document.getElementById('carrito-items');
+            if (carritoDropdown) {
+                carritoDropdown.addEventListener('show.bs.dropdown', actualizarCarrito);
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle de tema oscuro
+            const themeToggle = document.getElementById('toggle-theme');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function() {
+                    document.body.classList.toggle('dark-mode');
+                    const icon = this.querySelector('i');
+                    const isDarkMode = document.body.classList.contains('dark-mode');
+
+                    if (isDarkMode) {
+                        icon.classList.remove('bi-moon-fill');
+                        icon.classList.add('bi-sun-fill');
+                        localStorage.setItem('theme', 'dark');
+                        document.documentElement.setAttribute('data-bs-theme', 'dark');
+                    } else {
+                        icon.classList.remove('bi-sun-fill');
+                        icon.classList.add('bi-moon-fill');
+                        localStorage.setItem('theme', 'light');
+                        document.documentElement.setAttribute('data-bs-theme', 'light');
+                    }
+                });
+            }
+
+            // Aplicar tema guardado
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('toggle-theme').querySelector('i').classList.replace('bi-moon-fill', 'bi-sun-fill');
+                document.documentElement.setAttribute('data-bs-theme', 'dark');
+            }
+
+            // Mostrar contenido después de carga
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 50);
+
+                    async function actualizarCarrito() {
+            try {
+                // Cargar items
+                const response = await fetch('/Carrito/Index', { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+                const html = await response.text();
+                document.getElementById('carrito-items').innerHTML = html;
+
+                // Cargar contador
+                const contadorResponse = await fetch('/Carrito/Contador');
+                const data = await contadorResponse.json();
+                const badge = document.querySelector('.cart-badge');
+                badge.textContent = data.count;
+                badge.style.display = data.count > 0 ? 'flex' : 'none';
+
+            } catch (error) {
+                console.error('Error al actualizar carrito:', error);
+            }
+        }
+
+        // Ejecutar al cargar la página
+        document.addEventListener('DOMContentLoaded', actualizarCarrito);
+
+        // Función para agregar al carrito sin recargar
+        async function agregarAlCarrito(idProducto, cantidad = 1) {
+            try {
+                const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+                const response = await fetch('/Carrito/Agregar', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': token
+                    },
+                    body: JSON.stringify({ IdProducto: idProducto, Cantidad: cantidad })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    alert('Producto agregado al carrito');
+                    actualizarCarrito();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+
+            } catch (error) {
+                console.error('Error al agregar al carrito:', error);
+            }
+        }
+
+            // Actualizar badge del carrito (simulado)
+            const cartBadge = document.querySelector('.cart-badge');
+            if (cartBadge) {
+                // Simular actualización del carrito
+                // Actualizar badge del carrito con datos reales
+                async function actualizarCarritoBadge() {
+                    try {
+                        const response = await fetch('/Carrito/Contador');
+                        const result = await response.json();
+                        const cartBadge = document.querySelector('.cart-badge');
+
+                        if (cartBadge) {
+                            cartBadge.textContent = result.count;
+                            if (result.count > 0) {
+                                cartBadge.style.display = 'flex';
+                            } else {
+                                cartBadge.style.display = 'none';
+                            }
+                        }
+                    } catch (error) {
+                        console.error("Error al actualizar carrito:", error);
+                }
+            }
+
+        // Ejecutar cuando cargue la página
+        document.addEventListener('DOMContentLoaded', actualizarCarritoBadge);
+
+            }
+
+            // Mejorar accesibilidad de dropdowns
+            document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const dropdown = this.nextElementSibling;
+                    if (dropdown.classList.contains('show')) {
+                        this.setAttribute('aria-expanded', 'true');
+                    } else {
+                        this.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

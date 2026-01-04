@@ -1,0 +1,744 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Políticas de Pagos y Envíos - Kitagawa Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6c3483;
+            --secondary-color: #8e44ad;
+            --accent-color: #9b59b6;
+            --light-primary: #f3e5f5;
+            --dark-primary: #4a235a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            padding-top: 2rem;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            margin: 0 -1rem;
+            border-radius: 15px;
+        }
+
+        .custom-accordion .accordion-button {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: none;
+            padding: 1.5rem;
+        }
+
+            .custom-accordion .accordion-button:not(.collapsed) {
+                background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+                color: white;
+                box-shadow: none;
+            }
+
+            .custom-accordion .accordion-button:focus {
+                box-shadow: none;
+                border-color: transparent;
+            }
+
+        .accordion-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .badge {
+            font-size: 0.8em;
+            padding: 0.5em 0.8em;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 15px;
+            height: 100%;
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            }
+
+        .table th {
+            border-top: none;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+        }
+
+        .protection-steps .step {
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            background-color: rgba(108, 52, 131, 0.05);
+        }
+
+        .coverage-badge {
+            font-size: 0.9rem;
+            padding: 0.6rem 1rem;
+        }
+
+        .pricing-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+            .pricing-card .price {
+                font-size: 1.8rem;
+                font-weight: bold;
+                color: var(--primary-color);
+            }
+
+        @@media (max-width: 768px) {
+            .hero-section
+
+        {
+            padding: 2rem 1rem !important;
+        }
+
+        .accordion-button {
+            padding: 1rem;
+        }
+
+        .accordion-icon {
+            width: 50px;
+            height: 50px;
+        }
+
+            .accordion-icon i {
+                font-size: 1.5rem;
+            }
+
+        .card-body {
+            padding: 1rem;
+        }
+
+        .display-4 {
+            font-size: 2.2rem;
+        }
+
+        }
+
+        @@keyframes fadeInUp {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .sticky-section {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        .jump-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+        }
+
+            .jump-link:hover {
+                background-color: var(--light-primary);
+                color: var(--dark-primary);
+            }
+
+            .jump-link i {
+                margin-right: 0.5rem;
+                width: 20px;
+                text-align: center;
+            }
+    </style>
+</head>
+<body>
+    <div class="container my-5">
+        <!-- HEADER MEJORADO -->
+        <div class="text-center mb-5">
+            <div class="hero-section bg-gradient-primary rounded-3 p-5 mb-4 fade-in">
+                <h1 class="display-4 fw-bold text-white mb-3">
+                    <i class="fas fa-truck-fast me-3"></i>Políticas de Pagos y Envíos
+                </h1>
+                <p class="lead text-white mb-0">Todo lo que necesitas saber sobre cómo comprar en Kitagawa Store</p>
+            </div>
+
+            <!-- BREADCRUMB -->
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Políticas</li>
+                </ol>
+            </nav>
+
+            <!-- NAVEGACIÓN RÁPIDA -->
+            <div class="row mt-4">
+                <div class="col-md-8 mx-auto">
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <a href="#pagos" class="btn btn-outline-primary">
+                            <i class="fas fa-credit-card me-2"></i>Métodos de Pago
+                        </a>
+                        <a href="#envios" class="btn btn-outline-primary">
+                            <i class="fas fa-shipping-fast me-2"></i>Opciones de Envío
+                        </a>
+                        <a href="#proteccion" class="btn btn-outline-primary">
+                            <i class="fas fa-shield-alt me-2"></i>Protección de Productos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- MENÚ LATERAL STICKY -->
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="sticky-section">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="fas fa-list me-2"></i>Navegación Rápida</h5>
+                        </div>
+                        <div class="card-body">
+                            <a href="#pagos" class="jump-link">
+                                <i class="fas fa-credit-card"></i> Métodos de Pago
+                            </a>
+                            <a href="#envios" class="jump-link">
+                                <i class="fas fa-shipping-fast"></i> Opciones de Envío
+                            </a>
+                            <a href="#proteccion" class="jump-link">
+                                <i class="fas fa-shield-alt"></i> Protección de Productos
+                            </a>
+                            <a href="#preguntas" class="jump-link">
+                                <i class="fas fa-question-circle"></i> Preguntas Frecuentes
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <div class="col-lg-9">
+                <!-- ACCORDION MEJORADO -->
+                <div class="accordion custom-accordion" id="policiesAccordion">
+
+                    <!-- PAGOS -->
+                    <div class="accordion-item shadow-lg mb-4 border-0 rounded-3 fade-in" id="pagos">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button custom-accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapsePagos"
+                                    aria-expanded="true" aria-controls="collapsePagos">
+                                <div class="d-flex align-items-center">
+                                    <div class="accordion-icon bg-primary rounded-circle p-3 me-3">
+                                        <i class="fas fa-credit-card fa-2x text-white"></i>
+                                    </div>
+                                    <div class="text-start">
+                                        <h4 class="mb-1">Métodos de Pago</h4>
+                                        <p class="mb-0 small text-muted">Cómo realizar tus pagos de forma segura</p>
+                                    </div>
+                                </div>
+                            </button>
+                        </h2>
+                        <div id="collapsePagos" class="accordion-collapse collapse show"
+                             data-bs-parent="#policiesAccordion">
+                            <div class="accordion-body bg-light p-4">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Todos nuestros pagos están protegidos con encriptación SSL de 256 bits para máxima seguridad.
+                                </div>
+
+                                <div class="row">
+                                    <!-- Tarjetas -->
+                                    <div class="col-md-6 mb-4">
+                                        <div class="card h-100 border-0 shadow-sm">
+                                            <div class="card-header bg-primary text-white">
+                                                <h5 class="mb-0"><i class="fas fa-credit-card me-2"></i>Tarjetas</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                                    <span class="badge bg-success">Visa</span>
+                                                    <span class="badge bg-primary">MasterCard</span>
+                                                    <span class="badge bg-warning text-dark">American Express</span>
+                                                    <span class="badge bg-info">Diners Club</span>
+                                                </div>
+                                                <p class="mb-2">Aceptamos todas las tarjetas principales</p>
+                                                <ul class="small ps-3">
+                                                    <li>Pago seguro con encriptación SSL</li>
+                                                    <li>Procesamiento instantáneo</li>
+                                                    <li>Sin cargos adicionales</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Transferencias -->
+                                    <div class="col-md-6 mb-4">
+                                        <div class="card h-100 border-0 shadow-sm">
+                                            <div class="card-header bg-success text-white">
+                                                <h5 class="mb-0"><i class="fas fa-building me-2"></i>Transferencias</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                                    <span class="badge bg-info">BCP</span>
+                                                    <span class="badge bg-danger">Interbank</span>
+                                                    <span class="badge bg-dark">BBVA</span>
+                                                    <span class="badge bg-secondary">Scotiabank</span>
+                                                </div>
+                                                <p class="mb-2">Transferencias bancarias directas</p>
+                                                <ul class="small ps-3">
+                                                    <li>Coordenadas en el proceso de compra</li>
+                                                    <li>Confirmación en 24-48 horas</li>
+                                                    <li>Sin límites de monto</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tabla de precios -->
+                                <div class="mt-4">
+                                    <h5 class="text-primary mb-3"><i class="fas fa-receipt me-2"></i>Esquema de Pagos</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-hover">
+                                            <thead class="table-primary">
+                                                <tr>
+                                                    <th>Tipo de Producto</th>
+                                                    <th>Reserva</th>
+                                                    <th>Pago Final</th>
+                                                    <th>Entrega</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Mangas/Cómics</td>
+                                                    <td class="text-success fw-bold">50%</td>
+                                                    <td>Al llegar</td>
+                                                    <td>2-3 días</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Figuras</td>
+                                                    <td class="text-success fw-bold">S/40</td>
+                                                    <td>Al llegar</td>
+                                                    <td>2-3 días</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Stock Local</td>
+                                                    <td class="text-danger fw-bold">100%</td>
+                                                    <td>-</td>
+                                                    <td>24-48h</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Pre-orden Internacional</td>
+                                                    <td class="text-success fw-bold">30%</td>
+                                                    <td>70% al confirmarse envío</td>
+                                                    <td>4-8 semanas</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ENVÍOS -->
+                    <div class="accordion-item shadow-lg mb-4 border-0 rounded-3 fade-in" id="envios">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button custom-accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapseEnvios"
+                                    aria-expanded="false" aria-controls="collapseEnvios">
+                                <div class="d-flex align-items-center">
+                                    <div class="accordion-icon bg-success rounded-circle p-3 me-3">
+                                        <i class="fas fa-truck-fast fa-2x text-white"></i>
+                                    </div>
+                                    <div class="text-start">
+                                        <h4 class="mb-1">Opciones de Envío</h4>
+                                        <p class="mb-0 small text-muted">Cómo recibir tus productos rápido y seguro</p>
+                                    </div>
+                                </div>
+                            </button>
+                        </h2>
+                        <div id="collapseEnvios" class="accordion-collapse collapse"
+                             data-bs-parent="#policiesAccordion">
+                            <div class="accordion-body bg-light p-4">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Todos los envíos incluyen seguro y número de seguimiento. Tiempos de entrega estimados desde la confirmación de pago.
+                                </div>
+
+                                <div class="row">
+                                    <!-- Olva Courier -->
+                                    <div class="col-md-4 mb-4">
+                                        <div class="card h-100 border-0 shadow-sm">
+                                            <div class="card-header bg-primary text-white">
+                                                <h5 class="mb-0"><i class="fas fa-truck me-2"></i>Olva Courier</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="pricing-card">
+                                                    <span class="price text-primary">S/10.00</span>
+                                                    <small class="d-block text-muted">Lima</small>
+                                                </div>
+                                                <ul class="list-unstyled mt-3">
+                                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Domicilio/Agencia</li>
+                                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>24-48 horas</li>
+                                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Seguimiento online</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Seguro incluido</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Shalom -->
+                                    <div class="col-md-4 mb-4">
+                                        <div class="card h-100 border-0 shadow-sm">
+                                            <div class="card-header bg-warning text-dark">
+                                                <h5 class="mb-0"><i class="fas fa-building me-2"></i>Shalom</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="pricing-card">
+                                                    <span class="price text-warning">S/13.00</span>
+                                                    <small class="d-block text-muted">Solo Agencia</small>
+                                                </div>
+                                                <ul class="list-unstyled mt-3">
+                                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Recojo en agencia</li>
+                                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>2-3 días</li>
+                                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Económico</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Cobertura nacional</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Recojo en Tienda -->
+                                    <div class="col-md-4 mb-4">
+                                        <div class="card h-100 border-0 shadow-sm">
+                                            <div class="card-header bg-info text-white">
+                                                <h5 class="mb-0"><i class="fas fa-store me-2"></i>Recojo en Tienda</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="pricing-card">
+                                                    <span class="price text-info">GRATIS</span>
+                                                    <small class="d-block text-muted">Coordinación previa</small>
+                                                </div>
+                                                <ul class="list-unstyled mt-3">
+                                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Plaza Norte: S/3</li>
+                                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Arenales: S/5</li>
+                                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Horario flexible</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Inmediato</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Mapa de cobertura -->
+                                <div class="mt-4 p-4 bg-white rounded-3 shadow-sm">
+                                    <h5 class="text-primary mb-3"><i class="fas fa-map-marked-alt me-2"></i>Cobertura Nacional</h5>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="d-flex align-items-center mb-3">
+                                                <span class="badge bg-primary coverage-badge me-3">Lima</span>
+                                                <span>24-48 horas</span>
+                                            </div>
+                                            <div class="d-flex align-items-center mb-3">
+                                                <span class="badge bg-success coverage-badge me-3">Provincia</span>
+                                                <span>3-5 días hábiles</span>
+                                            </div>
+                                            <div class="d-flex align-items-center">
+                                                <span class="badge bg-warning coverage-badge me-3">Zonas Alejadas</span>
+                                                <span>5-7 días hábiles</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="alert alert-info">
+                                                <i class="fas fa-info-circle me-2"></i>
+                                                Los tiempos pueden variar según la ubicación y condiciones climáticas. Consulta por tu distrito específico.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROTECCIÓN -->
+                    <div class="accordion-item shadow-lg mb-4 border-0 rounded-3 fade-in" id="proteccion">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button custom-accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapseProteccion"
+                                    aria-expanded="false" aria-controls="collapseProteccion">
+                                <div class="d-flex align-items-center">
+                                    <div class="accordion-icon bg-warning rounded-circle p-3 me-3">
+                                        <i class="fas fa-shield-alt fa-2x text-white"></i>
+                                    </div>
+                                    <div class="text-start">
+                                        <h4 class="mb-1">Protección de Productos</h4>
+                                        <p class="mb-0 small text-muted">Cómo cuidamos tus compras</p>
+                                    </div>
+                                </div>
+                            </button>
+                        </h2>
+                        <div id="collapseProteccion" class="accordion-collapse collapse"
+                             data-bs-parent="#policiesAccordion">
+                            <div class="accordion-body bg-light p-4">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Empaquetamos cada producto como si fuera para nosotros mismos, garantizando que llegue en perfectas condiciones.
+                                </div>
+
+                                <div class="row">
+                                    <!-- Protección Libros -->
+                                    <div class="col-md-6 mb-4">
+                                        <div class="card h-100 border-0 shadow-sm">
+                                            <div class="card-header bg-primary text-white">
+                                                <h5 class="mb-0"><i class="fas fa-book me-2"></i>Productos Editoriales</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="protection-steps">
+                                                    <div class="step d-flex align-items-center">
+                                                        <div class="step-number bg-primary text-white rounded-circle me-3">1</div>
+                                                        <div>Bolsita protectora individual</div>
+                                                    </div>
+                                                    <div class="step d-flex align-items-center">
+                                                        <div class="step-number bg-primary text-white rounded-circle me-3">2</div>
+                                                        <div>Separadores de cartón</div>
+                                                    </div>
+                                                    <div class="step d-flex align-items-center">
+                                                        <div class="step-number bg-primary text-white rounded-circle me-3">3</div>
+                                                        <div>Caja resistente con relleno</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Protección Figuras -->
+                                    <div class="col-md-6 mb-4">
+                                        <div class="card h-100 border-0 shadow-sm">
+                                            <div class="card-header bg-success text-white">
+                                                <h5 class="mb-0"><i class="fas fa-robot me-2"></i>Figuras Coleccionables</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="protection-steps">
+                                                    <div class="step d-flex align-items-center">
+                                                        <div class="step-number bg-success text-white rounded-circle me-3">1</div>
+                                                        <div>Papel film protector</div>
+                                                    </div>
+                                                    <div class="step d-flex align-items-center">
+                                                        <div class="step-number bg-success text-white rounded-circle me-3">2</div>
+                                                        <div>Burbujas de aire</div>
+                                                    </div>
+                                                    <div class="step d-flex align-items-center">
+                                                        <div class="step-number bg-success text-white rounded-circle me-3">3</div>
+                                                        <div>Caja de doble pared</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Garantía -->
+                                <div class="alert alert-success mt-4">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-check-circle fa-2x me-3"></i>
+                                        <div>
+                                            <h5 class="mb-1">Garantía de Satisfacción</h5>
+                                            <p class="mb-0">Si recibes un producto dañado, te lo reemplazamos inmediatamente. Contáctanos dentro de las 48 horas posteriores a la recepción.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Proceso de reclamos -->
+                                <div class="mt-4">
+                                    <h5 class="text-primary mb-3"><i class="fas fa-exclamation-circle me-2"></i>Proceso de Reclamos</h5>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="card border-0 shadow-sm">
+                                                <div class="card-body">
+                                                    <ol class="steps">
+                                                        <li class="mb-3">Toma fotos del producto y empaque</li>
+                                                        <li class="mb-3">Envíanos un correo a <strong>soporte@kitagawastore.com</strong></li>
+                                                        <li>Te contactaremos en menos de 24 horas</li>
+                                                    </ol>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card border-0 shadow-sm">
+                                                <div class="card-body">
+                                                    <p class="mb-0"><i class="fas fa-phone-alt me-2 text-primary"></i> <strong>Soporte telefónico:</strong> (01) 123-4567</p>
+                                                    <p class="mb-0"><i class="fas fa-envelope me-2 text-primary"></i> <strong>Email:</strong> soporte@kitagawastore.com</p>
+                                                    <p class="mb-0"><i class="fas fa-clock me-2 text-primary"></i> <strong>Horario:</strong> Lunes a Sábado 9am - 7pm</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PREGUNTAS FRECUENTES -->
+                    <div class="accordion-item shadow-lg mb-4 border-0 rounded-3 fade-in" id="preguntas">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button custom-accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapsePreguntas"
+                                    aria-expanded="false" aria-controls="collapsePreguntas">
+                                <div class="d-flex align-items-center">
+                                    <div class="accordion-icon bg-info rounded-circle p-3 me-3">
+                                        <i class="fas fa-question-circle fa-2x text-white"></i>
+                                    </div>
+                                    <div class="text-start">
+                                        <h4 class="mb-1">Preguntas Frecuentes</h4>
+                                        <p class="mb-0 small text-muted">Resolvemos tus dudas más comunes</p>
+                                    </div>
+                                </div>
+                            </button>
+                        </h2>
+                        <div id="collapsePreguntas" class="accordion-collapse collapse"
+                             data-bs-parent="#policiesAccordion">
+                            <div class="accordion-body bg-light p-4">
+                                <div class="accordion" id="faqAccordion">
+                                    <div class="accordion-item border-0 mb-3">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                                ¿Cuánto tarda el proceso de envío después del pago?
+                                            </button>
+                                        </h2>
+                                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                            <div class="accordion-body">
+                                                Los envíos se procesan en 24-48 horas hábiles después de confirmado el pago. Los fines de semana y feriados no se consideran días hábiles.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-item border-0 mb-3">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                                ¿Puedo cambiar el método de envío después de realizar el pedido?
+                                            </button>
+                                        </h2>
+                                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                            <div class="accordion-body">
+                                                Sí, siempre y cuando el pedido no haya sido enviado. Contáctanos dentro de las 12 horas posteriores a la compra para realizar cualquier cambio.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-item border-0 mb-3">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                                ¿Qué hago si mi producto llega dañado?
+                                            </button>
+                                        </h2>
+                                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                            <div class="accordion-body">
+                                                Contáctanos inmediatamente por correo electrónico con fotografías del producto y empaque. Te reemplazaremos el producto o reembolsaremos según prefieras.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CALL TO ACTION -->
+                <div class="text-center mt-5 pt-4 fade-in">
+                    <div class="bg-gradient-primary rounded-3 p-5 text-white">
+                        <h3 class="mb-3">¿Listo para comprar?</h3>
+                        <p class="lead mb-4">Explora nuestro catálogo y encuentra tus productos favoritos</p>
+                        <a href="@Url.Action("TodosProductos", "Home")" class="btn btn-light btn-lg px-5">
+                            <i class="fas fa-shopping-cart me-2"></i>Ver Productos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Animación suave para el accordion
+        document.addEventListener('DOMContentLoaded', function() {
+            const accordionButtons = document.querySelectorAll('.accordion-button');
+
+            // Inicializar tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+
+            // Navegación suave para los enlaces de salto
+            document.querySelectorAll('.jump-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        // Cerrar todos los acordeones primero
+                        const collapses = document.querySelectorAll('.accordion-collapse');
+                        collapses.forEach(collapse => {
+                            bootstrap.Collapse.getInstance(collapse)?.hide();
+                        });
+
+                        // Abrir el acordeón objetivo después de un breve retraso
+                        setTimeout(() => {
+                            const targetCollapse = targetElement.querySelector('.accordion-collapse');
+                            if (targetCollapse) {
+                                new bootstrap.Collapse(targetCollapse, {toggle: true});
+                            }
+
+                            // Desplazamiento suave
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 20,
+                                behavior: 'smooth'
+                            });
+                        }, 300);
+                    }
+                });
+            });
+
+            // Contador de visitas a la página
+            if (typeof(Storage) !== "undefined") {
+                if (localStorage.visitCount) {
+                    localStorage.visitCount = Number(localStorage.visitCount) + 1;
+                } else {
+                    localStorage.visitCount = 1;
+                }
+                console.log('Visitas a políticas:', localStorage.visitCount);
+            }
+        });
+    </script>
+</body>
+</html>
